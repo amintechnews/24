@@ -9,7 +9,7 @@
 body{font-family:system-ui,'Hind Siliguri',sans-serif;background:#f4f6fb;color:#16233c;padding-bottom:70px}
 header{background:linear-gradient(135deg,#0b1f3a,#123a6d);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
 .top{display:flex;align-items:center;gap:10px}
-.logo{font-size:26px;font-weight:900;letter-spacing:.5px}
+.logo{font-size:32px;margin-left:8px;font-weight:900;white-space:nowrap}
 .logo span{color:#f5c542}
 .lang{margin-left:auto;display:flex;gap:6px}
 .lang button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 11px;font-size:13px;cursor:pointer}
@@ -49,7 +49,7 @@ body.page-open > *:not(#page-privacy):not(#page-terms){display:none!important}
  .grid{grid-template-columns:1fr 1fr;gap:10px}
  .card h3{font-size:14px}
  .card p{font-size:12px}
- .logo{font-size:19px}
+ .logo{font-size:32px;margin-left:8px;font-weight:900;white-space:nowrap}
  .hero h1{font-size:19px}
  .apps{grid-template-columns:repeat(3,1fr)}
 }
@@ -60,6 +60,71 @@ body.page-open > *:not(#page-privacy):not(#page-terms){display:none!important}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+
+<div id="sideMenu" style="position:fixed;left:-300px;top:0;width:280px;height:100%;background:#fff;z-index:60;box-shadow:4px 0 24px rgba(0,0,0,.25);transition:.3s;overflow:auto;padding:18px">
+<button onclick="document.getElementById('sideMenu').style.left='-300px'" style="float:right;border:0;background:none;font-size:22px">✕</button>
+<h3 style="margin-bottom:14px"><span style="color:#0b1f3a">Amin</span><span style="color:#f5c542">Tech</span><span style="color:#2ecc71">News</span></h3><p style="text-align:center;margin:10px 0"><button onclick="setLang('en',this)">🌐 English</button> <button onclick="setLang('bn',this)">বাংলা</button> <button onclick="setLang('ar',this)">العربية</button> <button onclick="setLang('hi',this)">हिन्दी</button></p>
+
+<div style="display:grid;gap:10px;margin-top:10px">
+<button onclick="menuSearch('মোটরসাইকেল ব্র্যান্ড',['Bajaj','Yamaha','Honda','Suzuki','TVS','Hero','Runner','CFMOTO','Royal Enfield'])" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left">🏍️ মোটরসাইকেল ব্র্যান্ড ›</button>
+<button onclick="menuSearch('মোবাইল ব্র্যান্ড',['Samsung','Realme','Xiaomi','Apple','Symphony','Tecno','Oppo','Vivo','OnePlus','Huawei','Honor'])" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left">📱 মোবাইল ব্র্যান্ড ›</button>
+<button onclick="menuSearch('শোরুম জেলা',['Dhaka','Chattogram','Sylhet','Sunamganj','Khulna','Rajshahi','Barishal','Cumilla','Mymensingh'])" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left">🏬 মোটরসাইকেল শোরুম জেলা ›</button>
+<button onclick="menuSearch('গাড়ি ব্র্যান্ড',['Toyota','Honda','Nissan','Mitsubishi','Hyundai','Kia'])" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left">🚗 গাড়ি ব্র্যান্ড ›</button>
+<button onclick="document.getElementById('sideMenu').style.left='-300px';window.scrollTo({top:document.body.scrollHeight/2,behavior:'smooth'})" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left">📰 নিউজ ›</button>
+<button onclick="gmailSignup()" style="padding:14px;border-radius:12px;border:1.5px solid #f5c542;background:#fff8e1;font-weight:800;text-align:left">✉️ Gmail দিয়ে Sign up — নতুন post-এর notification পান</button>
+<script>
+function gmailSignup(){const e=prompt('আপনার Gmail লিখুন');if(e)alert('ধন্যবাদ ✅ নতুন post হলে '+e+'-এ notification যাবে');}
+</script>
+</div>
+<div id="menuSearchBox" style="display:none;margin-top:14px">
+<h4 id="msTitle"></h4>
+<input id="msInput" oninput="msFilter()" placeholder="নাম লিখুন..." style="width:100%;padding:11px;margin:8px 0;border:1.5px solid #d7e0f0;border-radius:10px">
+<div id="msList"></div>
+</div>
+<script>
+let MS=[];
+function menuSearch(t,items){MS=items;document.getElementById('menuSearchBox').style.display='block';document.getElementById('msTitle').textContent=t;document.getElementById('msInput').value='';msFilter();}
+function msFilter(){const q=document.getElementById('msInput').value.toLowerCase();document.getElementById('msList').innerHTML=MS.filter(x=>x.toLowerCase().includes(q)).map(x=>'<p style="padding:10px;border-bottom:1px solid #e3e9f5">'+x+'</p>').join('')||'<p>পাওয়া যায়নি</p>';}
+</script>
+
+<button onclick="document.getElementById('themeBox').style.display=document.getElementById('themeBox').style.display==='none'?'block':'none'" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left;width:100%;margin-top:10px">🎨 Themes — color বদলান ›</button>
+<div id="themeBox" style="display:none;margin-top:10px;text-align:center">
+<button onclick="setTheme('#0b1f3a')" style="width:42px;height:42px;border-radius:50%;background:#0b1f3a;border:2px solid #f5c542;margin:4px" title="Navy"></button>
+<button onclick="setTheme('#0a4d2e')" style="width:42px;height:42px;border-radius:50%;background:#0a4d2e;border:2px solid #f5c542;margin:4px" title="Green"></button>
+<button onclick="setTheme('#123a7a')" style="width:42px;height:42px;border-radius:50%;background:#123a7a;border:2px solid #f5c542;margin:4px" title="Blue"></button>
+<button onclick="setTheme('#5b1220')" style="width:42px;height:42px;border-radius:50%;background:#5b1220;border:2px solid #f5c542;margin:4px" title="Maroon"></button>
+<button onclick="setTheme('#111111')" style="width:42px;height:42px;border-radius:50%;background:#111;border:2px solid #f5c542;margin:4px" title="Black"></button>
+</div>
+<script>
+function setTheme(c){document.querySelector('header').style.background=c;document.body.style.background=c==='#111111'?'#1a1a1a':'#eef2f8';localStorage.setItem('atTheme',c);}
+const _t=localStorage.getItem('atTheme');if(_t)setTheme(_t);
+</script>
+<hr style="margin:18px 0">
+<p style="text-align:center">
+<a href="https://www.facebook.com/probashiaminofficial" style="display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:#1877f2;color:#fff;font-weight:900;text-decoration:none;margin:3px">f</a>
+<a href="https://www.youtube.com/@probashiaminofficial" style="display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:#ff0000;color:#fff;font-weight:900;text-decoration:none;margin:3px">▶</a>
+<a href="https://www.instagram.com/probashiaminofficial" style="display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:linear-gradient(45deg,#feda75,#d62976,#962fbf);color:#fff;font-weight:900;text-decoration:none;margin:3px">◎</a>
+<a href="https://www.tiktok.com/@probashiaminofficial" style="display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:#000;color:#fff;font-weight:900;text-decoration:none;margin:3px">♪</a>
+<a href="https://x.com/probashiamin" style="display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:#000;color:#fff;font-weight:900;text-decoration:none;margin:3px">𝕏</a>
+</p>
+<div style="text-align:center;margin-top:18px;color:#5b6b84;font-size:13px">
+AminTechNews © 2026 — Probashi Amin<br>
+<a href="#" onclick="showPage('privacy');return false" style="color:#b8860b">Privacy Policy</a> • <a href="#" onclick="showPage('terms');return false" style="color:#b8860b">Terms</a><br>
+Contact: amintechnews@gmail.com
+</div>
+<div style="text-align:center;margin-top:10px;font-size:13px;color:#5b6b84">
+<a href="#" onclick="showPage('privacy');return false" style="color:#b8860b">Privacy Policy</a> •
+<a href="#" onclick="showPage('terms');return false" style="color:#b8860b">Terms</a> •
+<a href="mailto:amintechnews@gmail.com" style="color:#b8860b">Contact</a><br>
+<a href="#" onclick="alert('About: AminTechNews — Mobile, Bike, Car and News from Bangladesh and UAE. Run by Probashi Amin.');return false" style="color:#b8860b">About Us</a> •
+<a href="#" onclick="alert('Disclaimer: Prices and info may change. Please verify before buying.');return false" style="color:#b8860b">Disclaimer</a> •
+<a href="#" onclick="alert('Cookie Policy: We use cookies for language, theme and ads (Google AdSense). You can turn off cookies in your browser.');return false" style="color:#b8860b">Cookie Policy</a>
+</div>
+
+
+
+</div>
+
 <div id="page-privacy" style="display:none;max-width:800px;margin:20px auto;padding:20px;line-height:1.7">
 <button onclick="showPage('home')">‹ Back</button>
 <h2>Privacy Policy — AminTechNews</h2>
@@ -88,13 +153,8 @@ function showPage(n){
 
 <header>
   <div class="top">
-    <div class="logo"><span style="color:#fff">Amin</span><span style="color:#f5c542">Tech</span><span style="color:#2ecc71">News</span></div>
-    <div class="lang">
-      <button class="on" onclick="setLang('bn',this)">বাংলা</button>
-      <button onclick="setLang('en',this)">English</button>
-      <button onclick="setLang('ar',this)">العربية</button>
-      <button onclick="setLang('hi',this)">हिन्दी</button>
-    </div>
+    <button onclick="document.getElementById('sideMenu').style.left='0'" style="background:#f5c542;border:0;border-radius:10px;width:42px;height:42px;font-size:22px;font-weight:900;margin-right:10px">☰</button><div class="logo"><span style="color:#fff">Amin</span><span style="color:#f5c542">Tech</span><span style="color:#2ecc71">News</span></div>
+    
   </div>
   <nav id="nav"></nav>
 </header>
@@ -106,7 +166,14 @@ function showPage(n){
     <h1 data-i="heroT">মোবাইল, বাইক, গাড়ি আর খবর — সব এক জায়গায়</h1>
     <p data-i="heroP">বাংলাদেশ ও UAE-র নতুন খবর, দাম আর তথ্য প্রতিদিন।</p>
   </div>
-  <div id="content"></div>
+  
+<div style="margin:0 0 16px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(11,31,58,.08)">
+<input id="siteSearch" oninput="siteFilter()" placeholder="🔍 মোবাইল, বাইক, গাড়ি, খবর খুঁজুন..." style="width:100%;padding:13px;border:1.5px solid #d7e0f0;border-radius:12px;font-size:15px">
+</div>
+<script>
+function siteFilter(){const q=document.getElementById('siteSearch').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none';});}
+</script>
+<div id="content"></div>
 </main>
 <footer>
   <div style="display:flex;justify-content:center;gap:14px;margin-bottom:12px">
@@ -116,18 +183,21 @@ function showPage(n){
     <a href="https://www.tiktok.com/@probashiaminofficial" style="width:46px;height:46px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none">♪</a>
     <a href="https://x.com/probashiamin" style="width:46px;height:46px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none">𝕏</a>
   </div>
-  AminTechNews © 2026 — Probashi Amin<br><span style="font-size:13px"><a href="#" onclick="showPage('privacy');return false" style="color:#f5c542">Privacy Policy</a> • <a href="#" onclick="showPage('terms');return false" style="color:#f5c542">Terms</a> • Contact: amintechnews@gmail.com</span>
+  AminTechNews © 2026 — Probashi Amin<br><span style="font-size:13px"><a href="#" onclick="showPage('privacy');return false" style="color:#f5c542">Privacy Policy</a> • <a href="#" onclick="showPage('terms');return false" style="color:#f5c542">Terms</a> • Contact: amintechnews@gmail.com<br>
+<a href="#" onclick="alert('About: AminTechNews — Mobile, Bike, Car and News from Bangladesh and UAE. Run by Probashi Amin.');return false" style="color:#f5c542">About Us</a> •
+<a href="#" onclick="alert('Disclaimer: Prices and info may change. Please verify before buying.');return false" style="color:#f5c542">Disclaimer</a> •
+<a href="#" onclick="alert('Cookie Policy: We use cookies for language, theme and ads (Google AdSense). You can turn off cookies in your browser.');return false" style="color:#f5c542">Cookie Policy</a></span>
 </footer>
 <script>
 const CATS=[
- {id:'mobile',ic:'📱',bn:'মোবাইল',en:'Mobile',ar:'جوال',hi:'मोबाइल'},
  {id:'bike',ic:'🏍️',bn:'বাইক',en:'Bike',ar:'دراجة',hi:'बाइक'},
- {id:'car',ic:'🚗',bn:'গাড়ি',en:'Car',ar:'سيارة',hi:'कार'},
- {id:'gallery',ic:'🖼️',bn:'গ্যালারি',en:'Gallery',ar:'معرض',hi:'गैलरी'},
  {id:'news',ic:'📰',bn:'খবর',en:'News',ar:'أخبار',hi:'समाचार'},
- {id:'probashi',ic:'🌍',bn:'প্রবাসী',en:'Expat',ar:'مغترب',hi:'प्रवासी'},
+ {id:'mobile',ic:'📱',bn:'মোবাইল',en:'Mobile',ar:'جوال',hi:'मोबाइल'},
+ {id:'gmail',ic:'✉️',bn:'Gmail দিয়ে Sign up',en:'Gmail Sign up',ar:'تسجيل Gmail',hi:'Gmail साइन अप'},
  {id:'apps',ic:'📲',bn:'অ্যাপ ডাউনলোড',en:'App Download',ar:'تنزيل التطبيقات',hi:'ऐप डाउनलोड'},
  {id:'acc',ic:'⌨️',bn:'এক্সেসরিজ',en:'Accessories',ar:'إكسسوارات',hi:'एक्सेसरीज़'},
+ {id:'probashi',ic:'🌍',bn:'প্রবাসী',en:'Expat',ar:'مغترب',hi:'प्रवासी'},
+ {id:'gallery',ic:'🖼️',bn:'গ্যালারি',en:'Gallery',ar:'معرض',hi:'गैलरी'},
  {id:'pc',ic:'💻',bn:'কম্পিউটার / Windows',en:'Computer / Windows',ar:'كمبيوتر / ويندوز',hi:'कंप्यूटर / Windows'},
  {id:'showroom',ic:'🏬',bn:'শোরুম',en:'Showroom',ar:'صالة عرض',hi:'शोरूम'}
 ];
@@ -151,7 +221,7 @@ const I18N={
  ar:{heroT:'جوال ودراجة وسيارة وأخبار — كلها في مكان واحد',heroP:'أخبار وأسعار ومعلومات يومية من بنغلاديش والإمارات.',all:'الكل',dl:'تنزيل'},
  hi:{heroT:'मोबाइल, बाइक, कार और समाचार — सब एक जगह',heroP:'बांग्लादेश और UAE की रोज़ की खबरें, कीमतें और जानकारी।',all:'सभी',dl:'डाउनलोड'}
 };
-let lang='bn',cur='all';
+let lang='en',cur='all';
 function videoHtml(u){
   const yt=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/);
   if(yt)return `<div style="margin-top:10px;aspect-ratio:16/9"><iframe src="https://www.youtube.com/embed/${yt[1]}" style="width:100%;height:100%;border:0;border-radius:10px" allowfullscreen></iframe></div>`;
@@ -181,7 +251,14 @@ function render(){
   let html='';
   const cats = cur==='all' ? CATS : CATS.filter(c=>c.id===cur);
   for(const c of cats){
-    if(c.id==='apps'){
+    if(c.id==='gmail'){
+      html+=`<h2 class="sec">${c.ic} ${c[lang]}</h2><div style="background:#fff8e1;border:1.5px solid #f5c542;border-radius:14px;padding:18px;margin-bottom:16px">
+      <b>✉️ Gmail দিয়ে Sign up করুন</b>
+      <p style="margin:8px 0">নতুন post upload হলে আপনার Gmail-এ notification যাবে।</p>
+      <input id="gmailInput" placeholder="আপনার Gmail লিখুন" style="width:100%;padding:12px;border:1.5px solid #d7e0f0;border-radius:10px;margin-bottom:10px">
+      <button onclick="gmailSignup2()" style="width:100%;background:#0a7a42;color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800">Sign up করুন</button></div>
+      <script>function gmailSignup2(){const e=document.getElementById('gmailInput').value.trim();if(!e)return alert('Gmail লিখুন');alert('ধন্যবাদ ✅ নতুন post হলে '+e+'-এ notification যাবে');}<\/script>`;
+    }else if(c.id==='apps'){
       html+=`<h2 class="sec">${c.ic} ${c[lang]}</h2><div class="apps">`+
         APPS.map(a=>`<div class="app"><div class="ic">${a[0]}</div><b>${a[1]}</b><button class="dl">${I18N[lang].dl}</button></div>`).join('')+`</div>`;
     }else{
@@ -221,7 +298,7 @@ async function adminOpen(){
     alert('Login হয়েছে ✅');
   }
   const box=document.getElementById('adminBox');
-  box.style.display='block';
+  box.style.display=box.style.display==='block'?'none':'block';
   if(box.style.display==='block')adminList();
 }
 function adminList(){
@@ -262,7 +339,7 @@ function adminDel(i){
   render();adminList();saveRemote();
 }
 </script>
-<button onclick="adminOpen()" style="position:fixed;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(11,31,58,.55);color:#fff;font-size:16px;cursor:pointer;z-index:20">✎</button>
+
 <div id="adminBox" style="display:none;position:fixed;inset:auto 12px 60px 12px;max-width:560px;margin:auto;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:18px;z-index:21;max-height:75vh;overflow:auto">
   <h3 style="margin-bottom:10px">✎ Admin — Post যোগ / বদল</h3>
   <label>Headline change করুন</label>
@@ -327,7 +404,7 @@ async function saveRemote(){
   if(error){alert('Save হয়নি: '+error.message);return false;}
   return true;
 }
-loadRemote(); setTimeout(()=>adminOpen(),600);
+loadRemote();
 </script>
 </body>
 </html>
