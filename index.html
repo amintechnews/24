@@ -56,6 +56,9 @@ body.page-open > *:not(#page-privacy):not(#page-terms){display:none!important}
 
 .lang{display:flex;flex-wrap:wrap;gap:6px}
 .lang button{flex:1;padding:7px 4px;font-size:13px}
+
+html,body{overflow-x:hidden;max-width:100%}
+main,header,footer{max-width:1100px;margin-left:auto;margin-right:auto}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -71,7 +74,7 @@ body.page-open > *:not(#page-privacy):not(#page-terms){display:none!important}
 <button onclick="menuSearch('শোরুম জেলা',['Dhaka','Chattogram','Sylhet','Sunamganj','Khulna','Rajshahi','Barishal','Cumilla','Mymensingh'])" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left">🏬 মোটরসাইকেল শোরুম জেলা ›</button>
 <button onclick="menuSearch('গাড়ি ব্র্যান্ড',['Toyota','Honda','Nissan','Mitsubishi','Hyundai','Kia'])" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left">🚗 গাড়ি ব্র্যান্ড ›</button>
 <button onclick="document.getElementById('sideMenu').style.left='-300px';window.scrollTo({top:document.body.scrollHeight/2,behavior:'smooth'})" style="padding:14px;border-radius:12px;border:1.5px solid #d7e0f0;background:#f4f6fb;font-weight:800;text-align:left">📰 নিউজ ›</button>
-<button onclick="gmailSignup()" style="padding:14px;border-radius:12px;border:1.5px solid #f5c542;background:#fff8e1;font-weight:800;text-align:left">✉️ Gmail দিয়ে Sign up — নতুন post-এর notification পান</button>
+<button onclick="document.getElementById('sideMenu').style.left='-300px';cur='gmail';render();window.scrollTo({top:600,behavior:'smooth'})" style="padding:14px;border-radius:12px;border:1.5px solid #f5c542;background:#fff8e1;font-weight:800;text-align:left">✉️ Gmail দিয়ে Sign up — নতুন post-এর notification পান</button>
 <script>
 function gmailSignup(){const e=prompt('আপনার Gmail লিখুন');if(e)alert('ধন্যবাদ ✅ নতুন post হলে '+e+'-এ notification যাবে');}
 </script>
