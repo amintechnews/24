@@ -44,6 +44,15 @@ footer{text-align:center;color:#7a879e;padding:24px;font-size:14px}
 .up{color:#0a7a42}.down{color:#d33}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 body.page-open > *:not(#page-privacy):not(#page-terms){display:none!important}
+
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card h3{font-size:14px}
+ .card p{font-size:12px}
+ .logo{font-size:19px}
+ .hero h1{font-size:19px}
+ .apps{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -176,7 +185,7 @@ function render(){
       const posts=POSTS.filter(p=>p.cat===c.id);
       if(!posts.length) continue;
       html+=`<h2 class="sec">${c.ic} ${c[lang]}</h2><div class="grid">`+
-        posts.map(p=>`<div class="card">${p.img?`<img src="${p.img}" style="width:100%;height:170px;object-fit:cover">`:`<div class="thumb">${p.ic}</div>`}<div class="bd"><span class="tag">${c[lang]}</span><h3>${p.t}</h3><p>${p.p}</p>${p.price?`<div class="price">${p.price}</div>`:''}${shopHtml(p)}${p.video?videoHtml(p.video):''}${p.link?`<p style="margin-top:8px"><a href="${p.link}" target="_blank" style="color:#0a7a42;font-weight:700">🔗 লিংক খুলুন</a></p>`:''}</div></div>`).join('')+`</div>`;
+        posts.map(p=>`<div class="card">${p.img?`<img src="${p.img}" style="width:100%;height:170px;object-fit:cover">`:`<div class="thumb">${p.ic}</div>`}<div class="bd"><span class="tag">${c[lang]}</span><h3>${p.t}</h3><p>${p.p}</p>${p.price?`<div class="price">${p.price}</div>`:''}${shopHtml(p)}${p.video?videoHtml(p.video):''}${p.link?`<p style="margin-top:8px"><a href="${p.link.startsWith('http')?p.link:'https://'+p.link}" target="_blank" style="color:#0a7a42;font-weight:700">🔗 লিংক খুলুন</a></p>`:''}</div></div>`).join('')+`</div>`;
     }
   }
   document.getElementById('content').innerHTML=html;
