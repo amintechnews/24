@@ -45,6 +45,7 @@ footer{text-align:center;color:#7a879e;padding:24px;font-size:14px}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 body.page-open > *:not(#page-privacy):not(#page-terms){display:none!important}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div id="page-privacy" style="display:none;max-width:800px;margin:20px auto;padding:20px;line-height:1.7">
@@ -88,7 +89,7 @@ function showPage(n){
 <div class="ticker"><div class="row" id="tick1"></div></div>
 <div class="ticker"><div class="row row2" id="tick2"></div></div>
 <main>
-  <div class="demo">📌 এটা <b>ডেমো</b> — দেখার জন্য। আসল website জানুয়ারি/ফেব্রুয়ারিতে domain কিনে বানানো হবে ইনশাআল্লাহ।</div>
+  
   <div class="hero">
     <h1 data-i="heroT">মোবাইল, বাইক, গাড়ি আর খবর — সব এক জায়গায়</h1>
     <p data-i="heroP">বাংলাদেশ ও UAE-র নতুন খবর, দাম আর তথ্য প্রতিদিন।</p>
@@ -150,9 +151,20 @@ function renderNav(){
   document.getElementById('nav').innerHTML=[all,...CATS].map(c=>
     `<button class="${cur===c.id?'on':''}" onclick="cur='${c.id}';render()">${c.ic} ${c[lang]}</button>`).join('');
 }
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function shopHtml(p){
+  let h='';
+  if(p.shop)h+=`<p style="margin-top:8px">🏪 <b>${esc(p.shop)}</b></p>`;
+  if(p.place)h+=`<p>📍 ${esc(p.place)}</p>`;
+  if(p.phone)h+=`<p>📞 <a href="tel:${esc(p.phone)}" style="color:#0a7a42;font-weight:700">${esc(p.phone)}</a></p>`;
+  if(p.social)h+=`<p style="margin-top:8px"><a href="${esc(p.social)}" target="_blank" style="color:#1877f2;font-weight:700">🔗 আমার social media</a></p>`;
+  return h;
+}
 function render(){
   renderNav();
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=I18N[lang][el.dataset.i]);
+  const _savedHead=localStorage.getItem('tnHead');
+  if(_savedHead)document.querySelector('.hero h1').textContent=_savedHead;
   document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
   let html='';
   const cats = cur==='all' ? CATS : CATS.filter(c=>c.id===cur);
@@ -164,7 +176,7 @@ function render(){
       const posts=POSTS.filter(p=>p.cat===c.id);
       if(!posts.length) continue;
       html+=`<h2 class="sec">${c.ic} ${c[lang]}</h2><div class="grid">`+
-        posts.map(p=>`<div class="card">${p.img?`<img src="${p.img}" style="width:100%;height:170px;object-fit:cover">`:`<div class="thumb">${p.ic}</div>`}<div class="bd"><span class="tag">${c[lang]}</span><h3>${p.t}</h3><p>${p.p}</p>${p.price?`<div class="price">${p.price}</div>`:''}${p.video?videoHtml(p.video):''}${p.link?`<p style="margin-top:8px"><a href="${p.link}" target="_blank" style="color:#0a7a42;font-weight:700">🔗 লিংক খুলুন</a></p>`:''}</div></div>`).join('')+`</div>`;
+        posts.map(p=>`<div class="card">${p.img?`<img src="${p.img}" style="width:100%;height:170px;object-fit:cover">`:`<div class="thumb">${p.ic}</div>`}<div class="bd"><span class="tag">${c[lang]}</span><h3>${p.t}</h3><p>${p.p}</p>${p.price?`<div class="price">${p.price}</div>`:''}${shopHtml(p)}${p.video?videoHtml(p.video):''}${p.link?`<p style="margin-top:8px"><a href="${p.link}" target="_blank" style="color:#0a7a42;font-weight:700">🔗 লিংক খুলুন</a></p>`:''}</div></div>`).join('')+`</div>`;
     }
   }
   document.getElementById('content').innerHTML=html;
@@ -187,7 +199,15 @@ render();
 /* Admin (demo: localStorage; আসল website-এ database + login হবে) */
 const saved=localStorage.getItem('tn24posts');
 if(saved){try{POSTS.length=0;POSTS.push(...JSON.parse(saved));render();}catch(e){}}
-function adminOpen(){
+async function adminOpen(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){
+    const email=prompt('Admin email'); if(!email)return;
+    const pass=prompt('Admin password'); if(!pass)return;
+    const {error}=await sb.auth.signInWithPassword({email,password:pass});
+    if(error)return alert('Login হয়নি: '+error.message);
+    alert('Login হয়েছে ✅');
+  }
   const box=document.getElementById('adminBox');
   box.style.display=box.style.display==='block'?'none':'block';
   if(box.style.display==='block')adminList();
@@ -207,13 +227,17 @@ function adminAdd(){
       p:document.getElementById('aText').value.trim(),
       price:document.getElementById('aPrice').value.trim(),
       img:img||document.getElementById('aImg').value.trim(),
+      shop:document.getElementById('aShop').value.trim(),
+      place:document.getElementById('aPlace').value.trim(),
+      phone:document.getElementById('aPhone').value.trim(),
+      social:document.getElementById('aSocial').value.trim(),
       link:document.getElementById('aLink').value.trim(),
       video:document.getElementById('aVideo').value.trim()});
     try{localStorage.setItem('tn24posts',JSON.stringify(POSTS));}catch(e){}
-    ['aTitle','aText','aPrice','aImg','aLink','aVideo'].forEach(id=>document.getElementById(id).value='');
+    ['aTitle','aText','aPrice','aShop','aPlace','aPhone','aSocial','aImg','aLink','aVideo'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('aImgFile').value='';
     
-render();adminList();alert('Post যোগ হয়েছে ✅');
+render();adminList();saveRemote().then(ok=>{if(ok)alert('Post যোগ হয়েছে ✅ সবাই দেখতে পাবে');});
   };
   const f=document.getElementById('aImgFile').files[0];
   if(f){const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f);}
@@ -223,8 +247,7 @@ function adminDel(i){
   if(!confirm('এই post মুছে ফেলবেন?'))return;
   POSTS.splice(i,1);
   localStorage.setItem('tn24posts',JSON.stringify(POSTS));
-  
-render();adminList();
+  render();adminList();saveRemote();
 }
 </script>
 <button onclick="adminOpen()" style="position:fixed;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(11,31,58,.55);color:#fff;font-size:16px;cursor:pointer;z-index:20">✎</button>
@@ -264,12 +287,35 @@ render();adminList();
   <input id="aVideo" style="width:100%;padding:10px;margin:4px 0 12px;border:1.5px solid #d7e0f0;border-radius:10px" placeholder="YouTube বা Facebook লিংক copy করে বসান">
   <button onclick="adminAdd()" style="width:100%;background:#0a7a42;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:16px">Post যোগ করুন</button>
   <div id="adminList" style="margin-top:14px"></div>
-  <p style="color:#7a879e;font-size:13px;margin-top:10px">ডেমোতে post এই ফোনেই সেভ থাকে। আসল website-এ login + database হবে, সবাই দেখতে পাবে।</p>
+  <p style="color:#7a879e;font-size:13px;margin-top:10px">Post সেভ হবে, সবাই দেখতে পাবে ইনশাআল্লাহ।</p>
 </div>
 
 <script>
-function adminHead(){const v=document.getElementById('aHead').value.trim(); if(!v)return; document.querySelector('.hero h1').textContent=v; localStorage.setItem('tnHead',v); alert('Headline বসেছে ✅');}
+function adminHead(){const v=document.getElementById('aHead').value.trim(); if(!v)return; document.querySelector('.hero h1').textContent=v; HEADLINE=v; localStorage.setItem('tnHead',v); saveRemote().then(ok=>{if(ok)alert('Headline বসেছে ✅');});}
 const _h=localStorage.getItem('tnHead'); if(_h)document.querySelector('.hero h1').textContent=_h;
+</script>
+
+<script>
+const sb=window.supabase.createClient("https://hvzowaghuiqeeikpgagx.supabase.co","sb_publishable_sPRdGBJjG3L-5IJE3YB0HA_kLu--XXY");
+let HEADLINE='';
+async function loadRemote(){
+  try{
+    const {data}=await sb.from('site_data').select('content').eq('id',1).single();
+    if(data&&data.content){
+      if(Array.isArray(data.content.posts)&&data.content.posts.length){POSTS.length=0;POSTS.push(...data.content.posts);}
+      if(data.content.headline){HEADLINE=data.content.headline;document.querySelector('.hero h1').textContent=HEADLINE;}
+      render();
+    }
+  }catch(e){}
+}
+async function saveRemote(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){alert('আগে Admin login করুন');return false;}
+  const {error}=await sb.from('site_data').update({content:{posts:POSTS,headline:HEADLINE},updated_at:new Date().toISOString()}).eq('id',1);
+  if(error){alert('Save হয়নি: '+error.message);return false;}
+  return true;
+}
+loadRemote();
 </script>
 </body>
 </html>
