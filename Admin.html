@@ -199,7 +199,6 @@ const CATS=[
  {id:'mobile',ic:'📱',bn:'মোবাইল',en:'Mobile',ar:'جوال',hi:'मोबाइल'},
  {id:'gmail',ic:'✉️',bn:'Gmail দিয়ে Sign up',en:'Gmail Sign up',ar:'تسجيل Gmail',hi:'Gmail साइन अप'},
  {id:'apps',ic:'📲',bn:'অ্যাপ ডাউনলোড',en:'App Download',ar:'تنزيل التطبيقات',hi:'ऐप डाउनलोड'},
- {id:'probashi',ic:'📲',bn:'App',en:'App',ar:'مغترب',hi:'प्रवासी'},
  {id:'gallery',ic:'🖼️',bn:'গ্যালারি',en:'Gallery',ar:'معرض',hi:'गैलरी'},
  {id:'pc',ic:'💻',bn:'কম্পিউটার / Windows',en:'Computer / Windows',ar:'كمبيوتر / ويندوز',hi:'कंप्यूटर / Windows'},
  {id:'showroom',ic:'🏬',bn:'শোরুম',en:'Showroom',ar:'صالة عرض',hi:'शोरूम'}
@@ -209,15 +208,12 @@ const POSTS=[
  {cat:'mobile',ic:'🍎',t:'iPhone নতুন মডেল এসেছে',p:'কী কী নতুন আছে, দাম কত — সহজ ভাষায়।',price:'৳ — / AED —'},
  {cat:'mobile',ic:'📱',t:'Redmi / Vivo / Realme — কম দামে ভালো মোবাইল',p:'কম বাজেটে কোনটা ভালো হবে, তুলনা করে দেখুন।',price:'৳ —'},
  {cat:'bike',ic:'🏍️',t:'নতুন বাইক লঞ্চ — দাম ও মাইলেজ',p:'ইঞ্জিন, মাইলেজ আর বাংলাদেশের দাম।',price:'৳ —'},
- {cat:'car',ic:'🚗',t:'UAE-তে গাড়ির দাম কেমন?',p:'নতুন ও পুরনো গাড়ির দাম, কিস্তির হিসাব।',price:'AED —'},
  {cat:'gallery',ic:'🖼️',t:'আবুধাবির সুন্দর ছবি',p:'প্রবাসী আমিনের তোলা ছবি।',price:''},
  {cat:'news',ic:'📰',t:'আজকের বাংলাদেশ ও UAE খবর',p:'গুরুত্বপূর্ণ খবর সহজ ভাষায়।',price:''},
- {cat:'probashi',ic:'🌍',t:'প্রবাসীদের জন্য দরকারি তথ্য',p:'ভিসা, টাকা পাঠানো, কাজের খবর।',price:''},
- {cat:'acc',ic:'⌨️',t:'Keyboard, Memory Card, Office জিনিস',p:'মোবাইল ও ল্যাপটপের দরকারি জিনিসের দাম।',price:'৳ —'},
  {cat:'pc',ic:'💻',t:'Computer / Laptop / Windows',p:'কম্পিউটার, ল্যাপটপ আর Windows-এর খবর ও দাম।',price:'৳ — / AED —'},
  {cat:'showroom',ic:'🏬',t:'Showroom — মোবাইল, বাইক, গাড়ি',p:'শোরুমের ঠিকানা আর অফার।',price:''}
 ];
-const APPS=[['📘','Facebook'],['💬','WhatsApp'],['🎵','TikTok'],['📸','Instagram'],['📞','imo'],['▶️','YouTube']];
+const APPS=[['📘','Facebook','https://play.google.com/store/apps/details?id=com.facebook.katana'],['💬','WhatsApp','https://play.google.com/store/apps/details?id=com.whatsapp'],['🎵','TikTok','https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically'],['📸','Instagram','https://play.google.com/store/apps/details?id=com.instagram.android'],['📞','imo','https://play.google.com/store/apps/details?id=com.imo.android.imoim'],['▶️','YouTube','https://play.google.com/store/apps/details?id=com.google.android.youtube']];
 const I18N={
  bn:{heroT:'মোবাইল, বাইক, গাড়ি আর খবর — সব এক জায়গায়',heroP:'বাংলাদেশ ও UAE-র নতুন খবর, দাম আর তথ্য প্রতিদিন।',all:'সব',dl:'ডাউনলোড'},
  en:{heroT:'Mobile, Bike, Car and News — all in one place',heroP:'Daily news, prices and info from Bangladesh and UAE.',all:'All',dl:'Download'},
@@ -262,12 +258,13 @@ function render(){
       <button onclick="gmailSignup2()" style="width:100%;background:#0a7a42;color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800">Sign up করুন</button></div>`;
     }else if(c.id==='apps'){
       html+=`<h2 class="sec">${c.ic} ${c[lang]}</h2><div class="apps">`+
-        APPS.map(a=>`<div class="app"><div class="ic">${a[0]}</div><b>${a[1]}</b><button class="dl">${I18N[lang].dl}</button></div>`).join('')+`</div>`;
+        APPS.map(a=>`<div class="app"><div class="ic">${a[0]}</div><b>${a[1]}</b><a href="${a[2]}" target="_blank" style="text-decoration:none"><button class="dl">${I18N[lang].dl}</button></a></div>`).join('')+`</div>`;
+      const _ap=POSTS.filter(p=>p.cat==='apps');if(_ap.length)html+=`<div class="grid">`+_ap.map(p=>`<div class="card" data-post="${POSTS.indexOf(p)}" style="cursor:pointer">${p.img?`<img src="${p.img}" style="width:100%;height:170px;object-fit:cover">`:`<div class="thumb">${p.ic}</div>`}<div class="bd"><h3>${p.t}</h3><p>${p.p}</p></div></div>`).join('')+`</div>`;
     }else{
       const posts=POSTS.filter(p=>p.cat===c.id);
       if(!posts.length) continue;
       html+=`<h2 class="sec">${c.ic} ${c[lang]}</h2><div class="grid">`+
-        posts.map(p=>`<div class="card">${p.img?`<img src="${p.img}" style="width:100%;height:170px;object-fit:cover">`:`<div class="thumb">${p.ic}</div>`}<div class="bd"><span class="tag">${c[lang]}</span><h3>${p.t}</h3><p>${p.p}</p>${p.price?`<div class="price">${p.price}</div>`:''}${shopHtml(p)}${p.video?videoHtml(p.video):''}${p.link?`<p style="margin-top:8px"><a href="${p.link.startsWith('http')?p.link:'https://'+p.link}" target="_blank" style="color:#0a7a42;font-weight:700">🔗 লিংক খুলুন</a></p>`:''}</div></div>`).join('')+`</div>`;
+        posts.map(p=>`<div class="card" data-post="${POSTS.indexOf(p)}" style="cursor:pointer">${p.img?`<img src="${p.img}" style="width:100%;height:170px;object-fit:cover">`:`<div class="thumb">${p.ic}</div>`}<div class="bd"><span class="tag">${c[lang]}</span><h3>${p.t}</h3><p>${p.p}</p>${p.price?`<div class="price">${p.price}</div>`:''}${shopHtml(p)}${p.video?videoHtml(p.video):''}${p.link?`<p style="margin-top:8px"><a href="${p.link.startsWith('http')?p.link:'https://'+p.link}" target="_blank" style="color:#0a7a42;font-weight:700">🔗 লিংক খুলুন</a></p>`:''}</div></div>`).join('')+`</div>`;
     }
   }
   document.getElementById('content').innerHTML=html;
@@ -312,11 +309,11 @@ function adminList(){
 }
 function adminAdd(){
   let t=document.getElementById('aTitle').value.trim();const _b=document.getElementById('aBrand').value,_m=document.getElementById('aModel').value.trim(),_cc=document.getElementById('aCc').value;if(!t)t=[_b,_m,_cc].filter(Boolean).join(' ');if(!t)return alert('Title বা Brand/Model দিন');const _extra=[_b?'🏷️ Brand: '+_b:'',_m?'Model: '+_m:'',_cc?'⚙️ '+_cc:''].filter(Boolean).join(' • ');
-  const done=img=>{
+  const done=(img,imgs)=>{
     POSTS.unshift({cat:document.getElementById('aCat').value,ic:'📰',t,
       p:(_extra?_extra+'\n':'')+document.getElementById('aText').value.trim(),
       price:document.getElementById('aPrice').value.trim(),
-      img:img||document.getElementById('aImg').value.trim(),
+      img:img||document.getElementById('aImg').value.trim(),imgs:imgs||[],
       shop:document.getElementById('aShop').value.trim(),
       place:document.getElementById('aPlace').value.trim(),
       phone:document.getElementById('aPhone').value.trim(),
@@ -329,8 +326,8 @@ function adminAdd(){
     
 render();adminList();saveRemote().then(ok=>{if(ok)alert('Post যোগ হয়েছে ✅ সবাই দেখতে পাবে');});
   };
-  const f=document.getElementById('aImgFile').files[0];
-  if(f){const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f);}
+  const fs=[...document.getElementById('aImgFile').files].slice(0,5);
+  if(fs.length){Promise.all(fs.map(f=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f);}))).then(imgs=>done(imgs[0],imgs));}
   else done('');
 }
 function adminDel(i){
@@ -350,7 +347,7 @@ function adminDel(i){
   <select id="aCat" style="width:100%;padding:10px;margin:4px 0 10px;border:1.5px solid #d7e0f0;border-radius:10px">
     <option value="mobile">📱 মোবাইল</option><option value="bike">🏍️ বাইক</option>
     <option value="gallery">🖼️ গ্যালারি</option>
-    <option value="news">📰 খবর</option><option value="probashi">📲 App</option>
+    <option value="news">📰 খবর</option><option value="apps">📲 App Download</option>
     <option value="pc">💻 কম্পিউটার / Windows</option><option value="showroom">🏬 শোরুম</option>
   </select>
   
@@ -438,15 +435,13 @@ loadRemote();
 // Inner detail page: tap card -> photos, colors, specs, showroom
 function openPost(i){const p=POSTS[i];if(!p)return;
  const imgs=(p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[]));
- const cols=['#c0392b','#123a6d','#222222','#0a7a42'];
  document.body.insertAdjacentHTML('beforeend',
  `<div id="detail" style="position:fixed;inset:0;background:#f4f6fb;z-index:50;overflow:auto;padding:14px">
   <button onclick="document.getElementById('detail').remove()" style="background:#123a6d;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:800">‹ ফিরে যান</button>
   <div style="background:#fff;border-radius:14px;padding:16px;margin-top:12px">
   <h2>${p.t}</h2>
   ${imgs.map(u=>`<img src="${u}" style="width:100%;border-radius:12px;margin:6px 0">`).join('')}
-  <div>${cols.map(c=>`<span style="display:inline-block;width:34px;height:34px;border-radius:50%;margin:4px;border:2px solid #ddd;background:${c}"></span>`).join('')}</div>
-  ${p.price?`<div style="color:#0a7a42;font-size:24px;font-weight:800">${p.price}</div>`:''}
+   ${p.price?`<div style="color:#0a7a42;font-size:24px;font-weight:800">${p.price}</div>`:''}
   <p style="white-space:pre-line">${p.p||''}</p>
   ${p.shop?`<div style="background:#eef7f1;border-radius:10px;padding:10px">🏬 ${p.shop}${p.place?' — '+p.place:''}${p.phone?'<br>📞 '+p.phone:''}</div>`:''}
   ${p.link?`<a href="${p.link}" target="_blank" style="display:block;text-align:center;background:#0a7a42;color:#fff;padding:13px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:12px">⬇️ Download / খুলুন</a>`:''}
