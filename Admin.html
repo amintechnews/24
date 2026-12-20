@@ -309,7 +309,10 @@ function adminList(){
 }
 function adminAdd(){
   let t=document.getElementById('aTitle').value.trim();const _b=document.getElementById('aBrand').value,_m=document.getElementById('aModel').value.trim(),_cc=document.getElementById('aCc').value;if(!t)t=[_b,_m,_cc].filter(Boolean).join(' ');if(!t)return alert('Title বা Brand/Model দিন');const _extra=[_b?'🏷️ Brand: '+_b:'',_m?'Model: '+_m:'',_cc?'⚙️ '+_cc:''].filter(Boolean).join(' • ');
-  const done=(img,imgs)=>{
+  const done=async(img,imgs)=>{
+    const btn=document.querySelector('button[onclick="adminAdd()"]');
+    if(btn){btn.disabled=true;btn.textContent='Save হচ্ছে, অপেক্ষা করুন...';}
+    await loadRemote();
     POSTS.unshift({cat:document.getElementById('aCat').value,ic:'📰',t,
       p:(_extra?_extra+'\n':'')+document.getElementById('aText').value.trim(),
       price:document.getElementById('aPrice').value.trim(),
@@ -320,14 +323,34 @@ function adminAdd(){
       social:document.getElementById('aSocial').value.trim(),
       link:document.getElementById('aLink').value.trim(),
       video:document.getElementById('aVideo').value.trim()});
-    try{localStorage.setItem('tn24posts',JSON.stringify(POSTS));}catch(e){}
-    ['aTitle','aText','aPrice','aShop','aPlace','aPhone','aSocial','aImg','aLink','aVideo'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('aImgFile').value='';
-    
-render();adminList();saveRemote().then(ok=>{if(ok)alert('Post যোগ হয়েছে ✅ সবাই দেখতে পাবে');});
+    render();adminList();
+    const ok=await saveRemote();
+    if(btn){btn.disabled=false;btn.textContent='Post যোগ করুন';}
+    if(!ok){alert('Post online save হয়নি ❌ আবার চেষ্টা করুন, না হলে screenshot পাঠান');return;}
+    await loadRemote();adminList();
+    if(POSTS.some(x=>x.t===t)){
+      try{localStorage.setItem('tn24posts',JSON.stringify(POSTS));}catch(e){}
+      ['aTitle','aText','aPrice','aShop','aPlace','aPhone','aSocial','aImg','aLink','aVideo'].forEach(id=>document.getElementById(id).value='');
+      document.getElementById('aImgFile').value='';
+      alert('Post online গেছে ✅ Website refresh করে দেখুন');
+    }else{
+      alert('Post online save হয়নি ❌ আবার চেষ্টা করুন, না হলে screenshot পাঠান');
+    }
   };
+  const shrink=f=>new Promise(res=>{
+    const url=URL.createObjectURL(f);const im=new Image();
+    im.onload=()=>{try{
+      const scale=Math.min(1,1200/Math.max(im.width,im.height));
+      const c=document.createElement('canvas');
+      c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.75));
+    }catch(e){URL.revokeObjectURL(url);res('');}};
+    im.onerror=()=>{URL.revokeObjectURL(url);res('');};
+    im.src=url;
+  });
   const fs=[...document.getElementById('aImgFile').files].slice(0,5);
-  if(fs.length){Promise.all(fs.map(f=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f);}))).then(imgs=>done(imgs[0],imgs));}
+  if(fs.length){Promise.all(fs.map(shrink)).then(imgs=>{imgs=imgs.filter(Boolean);done(imgs[0]||'',imgs);});}
   else done('');
 }
 function adminDel(i){
@@ -415,8 +438,10 @@ async function loadRemote(){
       if(Array.isArray(data.content.posts)&&data.content.posts.length){POSTS.length=0;POSTS.push(...data.content.posts);}
       if(data.content.headline){HEADLINE=data.content.headline;document.querySelector('.hero h1').textContent=HEADLINE;}
       render();
+      return true;
     }
   }catch(e){}
+  return false;
 }
 async function saveRemote(){
   const {data:{session}}=await sb.auth.getSession();
