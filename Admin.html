@@ -199,8 +199,7 @@ const CATS=[
  {id:'mobile',ic:'📱',bn:'মোবাইল',en:'Mobile',ar:'جوال',hi:'मोबाइल'},
  {id:'gmail',ic:'✉️',bn:'Gmail দিয়ে Sign up',en:'Gmail Sign up',ar:'تسجيل Gmail',hi:'Gmail साइन अप'},
  {id:'apps',ic:'📲',bn:'অ্যাপ ডাউনলোড',en:'App Download',ar:'تنزيل التطبيقات',hi:'ऐप डाउनलोड'},
- {id:'acc',ic:'⌨️',bn:'এক্সেসরিজ',en:'Accessories',ar:'إكسسوارات',hi:'एक्सेसरीज़'},
- {id:'probashi',ic:'🌍',bn:'প্রবাসী',en:'Expat',ar:'مغترب',hi:'प्रवासी'},
+ {id:'probashi',ic:'📲',bn:'App',en:'App',ar:'مغترب',hi:'प्रवासी'},
  {id:'gallery',ic:'🖼️',bn:'গ্যালারি',en:'Gallery',ar:'معرض',hi:'गैलरी'},
  {id:'pc',ic:'💻',bn:'কম্পিউটার / Windows',en:'Computer / Windows',ar:'كمبيوتر / ويندوز',hi:'कंप्यूटर / Windows'},
  {id:'showroom',ic:'🏬',bn:'শোরুম',en:'Showroom',ar:'صالة عرض',hi:'शोरूम'}
@@ -350,9 +349,9 @@ function adminDel(i){
   <label>কোন option-এ?</label>
   <select id="aCat" style="width:100%;padding:10px;margin:4px 0 10px;border:1.5px solid #d7e0f0;border-radius:10px">
     <option value="mobile">📱 মোবাইল</option><option value="bike">🏍️ বাইক</option>
-    <option value="car">🚗 গাড়ি</option><option value="gallery">🖼️ গ্যালারি</option>
-    <option value="news">📰 খবর</option><option value="probashi">🌍 প্রবাসী</option>
-    <option value="acc">⌨️ এক্সেসরিজ</option><option value="pc">💻 কম্পিউটার / Windows</option><option value="showroom">🏬 শোরুম</option>
+    <option value="gallery">🖼️ গ্যালারি</option>
+    <option value="news">📰 খবর</option><option value="probashi">📲 App</option>
+    <option value="pc">💻 কম্পিউটার / Windows</option><option value="showroom">🏬 শোরুম</option>
   </select>
   
   <label>Brand বেছে নিন</label>
@@ -395,7 +394,7 @@ function adminDel(i){
   <input id="aImgFile" type="file" accept="image/*" multiple style="width:100%;padding:8px;margin:4px 0 10px;border:1.5px solid #d7e0f0;border-radius:10px">
   <label>অথবা ছবির লিংক</label>
   <input id="aImg" style="width:100%;padding:10px;margin:4px 0 10px;border:1.5px solid #d7e0f0;border-radius:10px" placeholder="https://...">
-  <label>লিংক (থাকলে)</label>
+  <label>Download link (App / Windows / Office — আপনার link বসান)</label>
   <input id="aLink" style="width:100%;padding:10px;margin:4px 0 10px;border:1.5px solid #d7e0f0;border-radius:10px" placeholder="https://...">
   <label>YouTube / Facebook গান-ভিডিও লিংক</label>
   <input id="aVideo" style="width:100%;padding:10px;margin:4px 0 12px;border:1.5px solid #d7e0f0;border-radius:10px" placeholder="YouTube বা Facebook লিংক copy করে বসান">
@@ -434,5 +433,25 @@ loadRemote();
 
 <button onclick="adminOpen()" style="position:fixed;left:14px;bottom:14px;z-index:70;background:#f5c542;border:0;border-radius:50%;width:52px;height:52px;font-size:22px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.3)">✎</button>
 <script>window.addEventListener('load',()=>setTimeout(adminOpen,600));</script>
+
+<script>
+// Inner detail page: tap card -> photos, colors, specs, showroom
+function openPost(i){const p=POSTS[i];if(!p)return;
+ const imgs=(p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[]));
+ const cols=['#c0392b','#123a6d','#222222','#0a7a42'];
+ document.body.insertAdjacentHTML('beforeend',
+ `<div id="detail" style="position:fixed;inset:0;background:#f4f6fb;z-index:50;overflow:auto;padding:14px">
+  <button onclick="document.getElementById('detail').remove()" style="background:#123a6d;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:800">‹ ফিরে যান</button>
+  <div style="background:#fff;border-radius:14px;padding:16px;margin-top:12px">
+  <h2>${p.t}</h2>
+  ${imgs.map(u=>`<img src="${u}" style="width:100%;border-radius:12px;margin:6px 0">`).join('')}
+  <div>${cols.map(c=>`<span style="display:inline-block;width:34px;height:34px;border-radius:50%;margin:4px;border:2px solid #ddd;background:${c}"></span>`).join('')}</div>
+  ${p.price?`<div style="color:#0a7a42;font-size:24px;font-weight:800">${p.price}</div>`:''}
+  <p style="white-space:pre-line">${p.p||''}</p>
+  ${p.shop?`<div style="background:#eef7f1;border-radius:10px;padding:10px">🏬 ${p.shop}${p.place?' — '+p.place:''}${p.phone?'<br>📞 '+p.phone:''}</div>`:''}
+  ${p.link?`<a href="${p.link}" target="_blank" style="display:block;text-align:center;background:#0a7a42;color:#fff;padding:13px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:12px">⬇️ Download / খুলুন</a>`:''}
+  </div></div>`);}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-post]');if(c)openPost(+c.dataset.post);});
+</script>
 </body>
 </html>
