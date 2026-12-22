@@ -277,8 +277,10 @@ function setLang(l,btn){
 }
 const TICK1=['Samsung Galaxy দাম','iPhone নতুন মডেল','Redmi বাজেট ফোন','নতুন বাইক লঞ্চ','নতুন App Download','আবুধাবি গ্যালারি','বাংলাদেশ খবর','প্রবাসী তথ্য'];
 const TICK2=['Facebook: probashiaminofficial','YouTube: @probashiaminofficial','Instagram: @probashiaminofficial','TikTok: @probashiaminofficial','🌐 www.videosafeapp.com','🌐 www.amintechnews.com'];
+const TICKCAT=['mobile','mobile','mobile','bike','apps','gallery','news','news'];
+function tickGo(c){cur=c;render();window.scrollTo({top:0,behavior:'smooth'});}
 function fillTick(id,items){
-  const html=items.map((t,i)=>`<span class="${i%2?'down':'up'}">${i%2?'▼':'▲'} ${t}</span>`).join('');
+  const html=items.map((t,i)=>`<span class="${i%2?'down':'up'}" ${id==='tick1'?`onclick="tickGo('${TICKCAT[i]||'news'}')" style="cursor:pointer"`:''}>${i%2?'▼':'▲'} ${t}</span>`).join('');
   document.getElementById(id).innerHTML=html+html;
 }
 fillTick('tick1',TICK1);fillTick('tick2',TICK2);
@@ -425,7 +427,7 @@ function adminDel(i){
   <input id="aTickLink" style="width:100%;padding:10px;margin:4px 0 10px;border:1.5px solid #2ecc71;border-radius:10px" placeholder="YouTube / post link">
   <button onclick="adminTicker()" style="width:100%;background:#0a7a42;color:#fff;border:0;border-radius:12px;padding:11px;font-weight:700;margin-bottom:14px">সবুজ লেখা বসান</button>
   <script>
-  async function adminTicker(){const t=document.getElementById('aTickText').value.trim();const l=document.getElementById('aTickLink').value.trim();if(!t)return alert('লেখা লিখুন');const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');await loadRemote();const href=l?(l.startsWith('http')?l:'https://'+l):'';const item=href?'<a href="'+esc(href)+'" target="_blank" style="color:#0a7a42;font-weight:800;text-decoration:none">▲ '+esc(t)+'</a>':'<span class="up">▲ '+esc(t)+'</span>';const r=document.getElementById('tick1');const def=TICK1.map((x,i)=>'<span class="'+(i%2?'down':'up')+'">'+(i%2?'▼':'▲')+' '+x+'</span>').join('');TICKER=item+' &nbsp;&nbsp; '+def;r.innerHTML=TICKER;const ok=await saveRemote();if(ok){await loadRemote();}alert(ok&&TICKER.includes(esc(t))?'সবুজ লেখা online বসেছে ✅ সবাই দেখতে পাবে':'সবুজ লেখা save হয়নি ❌ Admin login করে আবার দিন');}
+  async function adminTicker(){const t=document.getElementById('aTickText').value.trim();const l=document.getElementById('aTickLink').value.trim();if(!t)return alert('লেখা লিখুন');const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');await loadRemote();const href=l?(l.startsWith('http')?l:'https://'+l):'';const item=href?'<a href="'+esc(href)+'" target="_blank" style="color:#0a7a42;font-weight:800;text-decoration:none">▲ '+esc(t)+'</a>':'<span class="up">▲ '+esc(t)+'</span>';const r=document.getElementById('tick1');const def=TICK1.map((x,i)=>'<span class="'+(i%2?'down':'up')+'" onclick="tickGo(\''+(TICKCAT[i]||'news')+'\')" style="cursor:pointer">'+(i%2?'▼':'▲')+' '+x+'</span>').join('');TICKER=item+' &nbsp;&nbsp; '+def;r.innerHTML=TICKER;const ok=await saveRemote();if(ok){await loadRemote();}alert(ok&&TICKER.includes(esc(t))?'সবুজ লেখা online বসেছে ✅ সবাই দেখতে পাবে':'সবুজ লেখা save হয়নি ❌ Admin login করে আবার দিন');}
   /* ticker online (database) থেকে আসবে */
   </script>
 <label>Title (খালি রাখলে Brand+Model দিয়ে automatic হবে)</label>
