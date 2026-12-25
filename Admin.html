@@ -187,7 +187,7 @@ function siteFilter(){const q=document.getElementById('siteSearch').value.toLowe
     <a target="_blank" rel="noopener" href="https://www.tiktok.com/@probashiaminofficial" style="width:46px;height:46px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none">♪</a>
     <a href="https://www.videosafeapp.com" target="_blank" title="www.videosafeapp.com" style="width:46px;height:46px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none">🌐</a>
   </div>
-  AminTechNews Version 2.8 © 2026 — Abdul Amin<br><span style="font-size:13px"><a href="#" onclick="showPage('privacy');return false" style="color:#f5c542">Privacy Policy</a> • <a href="#" onclick="showPage('terms');return false" style="color:#f5c542">Terms</a> • Contact: amintechnews@gmail.com<br>
+  AminTechNews Version 2.9 © 2026 — Abdul Amin<br><span style="font-size:13px"><a href="#" onclick="showPage('privacy');return false" style="color:#f5c542">Privacy Policy</a> • <a href="#" onclick="showPage('terms');return false" style="color:#f5c542">Terms</a> • Contact: amintechnews@gmail.com<br>
 <a href="#" onclick="alert('About: AminTechNews — Mobile, Bike and News from Bangladesh and UAE. Run by Abdul Amin.');return false" style="color:#f5c542">About Us</a> •
 <a href="#" onclick="alert('Disclaimer: Prices and info may change. Please verify before buying.');return false" style="color:#f5c542">Disclaimer</a> •
 <a href="#" onclick="alert('Cookie Policy: We use cookies for language, theme and ads (Google AdSense). You can turn off cookies in your browser.');return false" style="color:#f5c542">Cookie Policy</a></span>
@@ -473,7 +473,7 @@ async function adminDel(i){
 </div>
 
 <script>
-async function adminHead(){const v=document.getElementById('aHead').value.trim(); if(!v)return; await loadRemote(); document.querySelector('.hero h1').innerHTML=/mobile.*bike.*news/i.test(v)?'<span style="color:#fff">Mobile</span>, <span style="color:#f5c542">Bike</span> and <span style="color:#37d67a">News</span>':'';if(!/mobile.*bike.*news/i.test(v))document.querySelector('.hero h1').textContent=v; HEADLINE=v; const ok=await saveRemote(); alert(ok?'Headline online বসেছে ✅':'Headline save হয়নি ❌ Admin login করে আবার দিন');}
+async function adminHead(){const v=document.getElementById('aHead').value.trim(); if(!v)return alert('আগে headline লিখুন'); await loadRemote(); document.querySelector('.hero h1').innerHTML=/mobile.*bike.*news/i.test(v)?'<span style="color:#fff">Mobile</span>, <span style="color:#f5c542">Bike</span> and <span style="color:#37d67a">News</span>':'';if(!/mobile.*bike.*news/i.test(v))document.querySelector('.hero h1').textContent=v; HEADLINE=v; const ok=await saveRemote(); alert(ok?'Headline online বসেছে ✅':'Headline save হয়নি ❌ Admin login করে আবার দিন');}
 /* headline online (database) থেকে আসবে */
 </script>
 
@@ -570,7 +570,7 @@ main,header,footer{max-width:1180px}
 .spect td{border:1px solid #dbe3f0;padding:9px}
 .spect td:first-child{background:#eaf1fb;font-weight:700;width:42%}
 @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.apps{grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){</style><script>
-/* ===== AminTechNews Version 2.8 ===== */
+/* ===== AminTechNews Version 2.9 ===== */
 const BIKE_MODELS={"Aprilia": ["RS4 125", "FX 125", "FX 150", "Cafe 150", "GPR 150", "Terra 150", "SR 125", "SR 150", "SR 150 ABS", "SR Storm 125", "SXR 160 Fi ABS"], "Bajaj": ["CT 100 ES", "Platina 100 ES", "Platina 110 H", "Discover 110", "Discover 125", "Pulsar 150", "Pulsar NS125", "Pulsar NS160", "Pulsar N160", "Pulsar N250", "Pulsar F250", "Avenger 160", "Avenger 220", "Dominar 250", "Dominar 400"], "CFMOTO": ["150SC", "150 Aura", "CF Lite 230 Dual", "250 Dual", "250CL-C", "250SR", "250NK", "300SR", "300NK", "450SR"], "Dayun": ["Defender 150"], "GPX": ["Raptor 165", "Demon GR165R", "Demon GR165RR 4V ABS", "Demon GR 250R", "Gentleman 200", "Legend 150"], "Green Tiger": ["JR Lite Vive", "JR Lite Sprint", "JR Lite Fenix", "JR Vive", "JR V2", "JR Falcon", "JR Sprint", "JR Fenix"], "H Power": ["CRZ 165", "Zephyr 150", "Fighter 150"], "Hero": ["HF Deluxe", "Splendor Plus", "Passion Xpro", "Glamour 125", "Xtreme 125R", "Hunk 150", "Hunk 160R", "Thriller 160R", "Xtreme 160R", "Xtreme 160R 4V", "Karizma XMR 210", "XPulse 200 4V", "Xtreme 250R", "Pleasure (scooter)", "Maestro Edge (scooter)"], "Honda": ["Shine 100", "Shine 100 DX", "Dream 110", "Livo 110", "SP 125", "SP 160", "X Blade 160", "CB Hornet 160R", "Hornet 2.0", "NX 200", "CB150R Exmotion", "CB150X", "CBR 150R", "Dio (scooter)"], "Hundai": ["GL 150"], "KTM": ["125 Duke", "RC 125", "200 Duke", "250 Duke", "390 Duke", "390 Adventure X", "RC 200", "RC 390"], "Kawasaki": ["Ninja 125", "Z125", "KLX 150", "Versys-X 300"], "Keeway": ["RKS 150", "K-Light 150", "Superlight 200"], "Lifan": ["KPR 165 EFI", "KPR 150", "KP 150", "KPT 150", "X-Pect 200"], "Pegasus": ["Victory 100", "Fabio 125", "Evo 150R"], "QJ Motor": ["SRV 160", "SRK 180 S", "SRK 250"], "REVOO": ["A11", "C32", "E52"], "Roadmaster": ["Rapido 165", "Prime 100", "Velocity 150"], "Royal Enfield": ["Hunter 350", "Classic 350", "Meteor 350", "Bullet 350", "Himalayan 450", "Guerrilla 450"], "Runner": ["RT 80", "AD80S", "Royal+ V2", "Cheeta 100", "F100-6A", "Bullet 100", "Turbo 125", "Knight Rider 150", "Xtreet 150", "Bolt 165R", "Renegade Commando 150", "Renegade Sport 150"], "Suzuki": ["Hayate EP 110", "GSX 125", "Gixxer 155", "Gixxer SF", "Gixxer Fi ABS", "Gixxer SF Fi ABS", "GSX-S150", "GSX-R150", "Bandit 150", "Intruder 150", "Gixxer 250", "Gixxer SF 250", "Access 125 (scooter)"], "Syntax": ["Lima", "Rayo", "Avento", "Cruze-G"], "TAILG": ["Orca F50", "Green Bird A1", "Rabbit F52"], "TVS": ["XL 100", "Radeon 110", "Metro Plus", "Raider 125", "Apache RTR 160", "Apache RTR 160 4V", "Apache RTR 200 4V", "Ronin 225", "Wego 110 (scooter)", "Jupiter 110 (scooter)", "Ntorq 125 (scooter)"], "VMOTO": ["CPx", "TC Max", "VS1"], "Victor-R": ["Cafe Racer 125", "Classic 150"], "Walton": ["Xplore 140", "Fusion 125", "Takyon Leo", "Takyon Fusion series (electric)"], "Yadea": ["Mia", "GT12", "Ruibin", "GT25", "K2", "GT60"], "Yamaha": ["Saluto 125", "FZ V2", "FZS V2", "FZ V3", "FZS V3", "FZS FI Hybrid", "FZ 25", "MT-15 V2", "R15 V3", "R15 V4", "R15M", "XSR 155", "Aerox 155 (scooter)", "Ray ZR 125 (scooter)", "Fascino 125 (scooter)"], "ZEEHO": ["AE6", "AE8", "MO1"], "Znen": ["T6", "Aurora 150 (scooter)"], "Zontes": ["ZT155 U", "ZT155 U1", "ZT155 GK", "155 G1", "GK 165ZR", "U1 165ZR"]};
 const MOBILE_BRANDS=['Apple','HONOR','Huawei','Infinix','Motorola','Nokia','Nothing','OnePlus','Oppo','Pixel','Realme','Redmi','Samsung','Symphony','Tecno','Vivo','Walton','Xiaomi'];
 function v2esc(s){return esc(s==null?'':s);}
@@ -597,7 +597,7 @@ const _loadRemote=loadRemote;loadRemote=async function(){const r=await _loadRemo
 (function(){const t1=document.getElementById('tick1');if(t1&&t1.parentElement){t1.parentElement.style.background='#0a7a42';t1.style.color='#fff';}showCatFields('');render();loadRemote();})();
 </script>
 <script>
-/* ===== AminTechNews Version 2.8: save fix + showroom system ===== */
+/* ===== AminTechNews Version 2.9: save fix + showroom system ===== */
 window.SHOWROOMS=window.SHOWROOMS||[];
 function cleanModel(v){let t=String(v||'').trim();while(/^model\s*:\s*/i.test(t))t=t.replace(/^model\s*:\s*/i,'').trim();return t;}
 function postTitle(p){if(!p)return'';let t=(lang==='bn')?(p.t_bn||p.t||''):(p['t_'+lang]||p.t_bn||p.t||'');t=String(t).replace(/Model:\s*Model:/gi,'Model:');if(p.brand&&p.model){const m=cleanModel(p.model);if(m&&t.toLowerCase().includes('model:'))t=t.replace(/Model:\s*/i,'').replace(/\s{2,}/g,' ').trim();}return t;}
@@ -803,7 +803,7 @@ render();
 </script>
 
 <script>
-/* ===== AminTechNews Version 2.8: related-post links + link manager ===== */
+/* ===== AminTechNews Version 2.9: related-post links + link manager ===== */
 /*PURE26-START*/
 function esc26(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function hash26(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
@@ -1104,8 +1104,9 @@ if(btn){ORDER.forEach(function(id){var el=document.getElementById(id);if(!el)ret
  var det=document.createElement('details');det.style.cssText='margin:14px 0;border:1.5px solid #d7e0f0;border-radius:12px;padding:12px';
  det.innerHTML='<summary style="font-weight:900;cursor:pointer">⚙️ Headline ও সবুজ চলন্ত লেখা বদলান</summary>';
  ['aHead','aTickText','aTickLink'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
-  var l=el.previousElementSibling;if(l&&l.tagName==='LABEL')det.appendChild(l);det.appendChild(el);
-  var b=el.nextElementSibling;if(b&&b.tagName==='BUTTON')det.appendChild(b);});
+  var l=el.previousElementSibling;var b=el.nextElementSibling;
+  if(l&&l.tagName==='LABEL')det.appendChild(l);det.appendChild(el);
+  if(b&&b.tagName==='BUTTON')det.appendChild(b);});
  var sr=document.getElementById('showroomAdmin');if(sr)sr.after(det);else btn.after(det);
 }
 /* duplicate social field: hide always (socials are fixed 5 in footer/menu) */
@@ -1149,7 +1150,7 @@ showCatFields(window._catPicked?document.getElementById('aCat').value:'');
 </script>
 
 <script>
-/* ===== AminTechNews Version 2.8: manual cc, share, search, price filter, backup ===== */
+/* ===== AminTechNews Version 2.9: manual cc, share, search, price filter, backup ===== */
 (function(){
 "use strict";
 function esc28(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
