@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AminTechNews — মোবাইল, বাইক, খবর</title>
+<meta name="description" content="AminTechNews — মোবাইল, বাইক আর বাংলাদেশ ও প্রবাসের খবর, দামসহ এক জায়গায়।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AminTechNews">
+<meta property="og:title" content="AminTechNews — মোবাইল, বাইক, খবর">
+<meta property="og:description" content="মোবাইল ও বাইকের দাম, বাংলাদেশ ও প্রবাসের খবর — সব এক জায়গায়।">
+<meta property="og:url" content="https://amintechnews.github.io/24/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AminTechNews — মোবাইল, বাইক, খবর">
+<meta name="twitter:description" content="মোবাইল ও বাইকের দাম, বাংলাদেশ ও প্রবাসের খবর — সব এক জায়গায়।">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,'Hind Siliguri',sans-serif;background:#f4f6fb;color:#16233c;padding-bottom:70px}
@@ -178,7 +187,7 @@ function siteFilter(){const q=document.getElementById('siteSearch').value.toLowe
     <a target="_blank" rel="noopener" href="https://www.tiktok.com/@probashiaminofficial" style="width:46px;height:46px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none">♪</a>
     <a href="https://www.videosafeapp.com" target="_blank" title="www.videosafeapp.com" style="width:46px;height:46px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-decoration:none">🌐</a>
   </div>
-  AminTechNews Version 2.7 © 2026 — Abdul Amin<br><span style="font-size:13px"><a href="#" onclick="showPage('privacy');return false" style="color:#f5c542">Privacy Policy</a> • <a href="#" onclick="showPage('terms');return false" style="color:#f5c542">Terms</a> • Contact: amintechnews@gmail.com<br>
+  AminTechNews Version 2.8 © 2026 — Abdul Amin<br><span style="font-size:13px"><a href="#" onclick="showPage('privacy');return false" style="color:#f5c542">Privacy Policy</a> • <a href="#" onclick="showPage('terms');return false" style="color:#f5c542">Terms</a> • Contact: amintechnews@gmail.com<br>
 <a href="#" onclick="alert('About: AminTechNews — Mobile, Bike and News from Bangladesh and UAE. Run by Abdul Amin.');return false" style="color:#f5c542">About Us</a> •
 <a href="#" onclick="alert('Disclaimer: Prices and info may change. Please verify before buying.');return false" style="color:#f5c542">Disclaimer</a> •
 <a href="#" onclick="alert('Cookie Policy: We use cookies for language, theme and ads (Google AdSense). You can turn off cookies in your browser.');return false" style="color:#f5c542">Cookie Policy</a></span>
@@ -194,14 +203,12 @@ const CATS=[
  {id:'news',ic:'📰',bn:'নিউজ — দেশ ও বিদেশ',en:'News — Home & World',ar:'أخبار — محلية وعالمية',hi:'समाचार — देश और विदेश'},
  {id:'gmail',ic:'✉️',bn:'Gmail দিয়ে Sign up',en:'Gmail Sign up',ar:'تسجيل Gmail',hi:'Gmail साइन अप'},
  {id:'apps',ic:'📲',bn:'All APK Download',en:'All APK Download',ar:'تنزيل APK',hi:'All APK Download'},
- {id:'gallery',ic:'🖼️',bn:'গ্যালারি',en:'Gallery',ar:'معرض',hi:'गैलरी'}
 ];
 const POSTS=[
  {cat:'mobile',ic:'📱',t:'নতুন Samsung Galaxy — দাম কত?',p:'নতুন মডেলের ক্যামেরা, ব্যাটারি আর বাংলাদেশ ও UAE-র দাম।',price:'৳ — / AED —'},
  {cat:'mobile',ic:'🍎',t:'iPhone নতুন মডেল এসেছে',p:'কী কী নতুন আছে, দাম কত — সহজ ভাষায়।',price:'৳ — / AED —'},
  {cat:'mobile',ic:'📱',t:'Redmi / Vivo / Realme — কম দামে ভালো মোবাইল',p:'কম বাজেটে কোনটা ভালো হবে, তুলনা করে দেখুন।',price:'৳ —'},
  {cat:'bike',ic:'🏍️',t:'নতুন বাইক লঞ্চ — দাম ও মাইলেজ',p:'ইঞ্জিন, মাইলেজ আর বাংলাদেশের দাম।',price:'৳ —'},
- {cat:'gallery',ic:'🖼️',t:'আবুধাবির সুন্দর ছবি',p:'প্রবাসী আমিনের তোলা ছবি।',price:''},
  {cat:'news',ic:'📰',t:'আজকের বাংলাদেশ ও UAE খবর',p:'গুরুত্বপূর্ণ খবর সহজ ভাষায়।',price:''},
 ];
 const SAMPLE_TITLES=['নতুন Samsung Galaxy — দাম কত?','iPhone নতুন মডেল এসেছে','Redmi / Vivo / Realme — কম দামে ভালো মোবাইল','নতুন বাইক লঞ্চ — দাম ও মাইলেজ','আবুধাবির সুন্দর ছবি','আজকের বাংলাদেশ ও UAE খবর'];
@@ -266,10 +273,10 @@ function setLang(l,btn){
   btn.classList.add('on');
   render();
 }
-const TICK1=['Samsung Galaxy দাম','iPhone নতুন মডেল','Redmi বাজেট ফোন','নতুন বাইক লঞ্চ','নতুন App Download','আবুধাবি গ্যালারি','বাংলাদেশ খবর','প্রবাসী তথ্য'];
+const TICK1=['Samsung Galaxy দাম','iPhone নতুন মডেল','Redmi বাজেট ফোন','নতুন বাইক লঞ্চ','নতুন App Download','আবুধাবির খবর','বাংলাদেশ খবর','প্রবাসী তথ্য'];
 const TICK2=['Facebook: probashiaminofficial','YouTube: probashiaminofficial','Instagram: probashiaminofficial','TikTok: probashiaminofficial','🌐 www.videosafeapp.com'];
 const TICK2URL=['https://www.facebook.com/probashiaminofficial','https://www.youtube.com/@probashiaminofficial','https://www.instagram.com/probashiaminofficial','https://www.tiktok.com/@probashiaminofficial','https://www.videosafeapp.com'];
-const TICKCAT=['mobile','mobile','mobile','bike','apps','gallery','news','news'];
+const TICKCAT=['mobile','mobile','mobile','bike','apps','news','news','news'];
 function tickGo(c){cur=c;render();window.scrollTo({top:0,behavior:'smooth'});}
 function fillTick(id,items){
   const html=items.map((t,i)=>id==='tick2'?`<span class="${i%2?'down':'up'}"><a href="${TICK2URL[i]}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:800">${t}</a></span>`:`<span class="${i%2?'down':'up'}" onclick="tickGo('${TICKCAT[i]||'news'}')" style="cursor:pointer">${i%2?'▼':'▲'} ${t}</span>`).join('<span>•</span>');
@@ -393,14 +400,14 @@ async function adminDel(i){
   <label>কোন option-এ? (একটা চাপ দিন)</label>
   <div id="catBtns" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px"></div><p id="catHint" style="background:#fff8e1;border:1.5px solid #f5c542;border-radius:10px;padding:10px;font-weight:700;margin-bottom:12px">আগে উপরে একটা option চাপ দিন — শুধু ওই option-এর দরকারি ঘর আসবে।</p>
   <script>
-  const _cats=[['bike','🏍️ Bike'],['mobile','📱 Mobile Phone'],['news','📰 News — দেশ ও বিদেশ'],['apps','📲 All APK Download'],['gallery','🖼️ Gallery'],['showroom','🏢 Showroom']];
+  const _cats=[['bike','🏍️ Bike'],['mobile','📱 Mobile Phone'],['news','📰 News — দেশ ও বিদেশ'],['apps','📲 All APK Download'],['showroom','🏢 Showroom']];
   document.getElementById('catBtns').innerHTML=_cats.map(c=>`<button type="button" data-cat="${c[0]}" onclick="pickCat('${c[0]}',this)" style="padding:14px;border:2px solid #d7e0f0;border-radius:12px;background:#fff;font-size:16px;font-weight:700">${c[1]}</button>`).join('');
   function pickCat(v,btn){window._catPicked=true;document.getElementById('aCat').value=v;document.querySelectorAll('#catBtns button').forEach(b=>{b.style.background='#fff';b.style.borderColor='#d7e0f0'});btn.style.background='#e8f8ee';btn.style.borderColor='#0a7a42';}
   </script>
   <select id="aCat" style="display:none">
     <option value="bike">🏍️ Bike</option><option value="mobile">📱 Mobile Phone</option>
     <option value="news">📰 News — দেশ ও বিদেশ</option><option value="apps">📲 All APK Download</option>
-    <option value="gallery">🖼️ Gallery</option><option value="showroom">🏢 Showroom</option>
+    <option value="showroom">🏢 Showroom</option>
   </select>
   
   <label>Brand বেছে নিন</label>
@@ -560,7 +567,7 @@ main,header,footer{max-width:1180px}
 .spect td{border:1px solid #dbe3f0;padding:9px}
 .spect td:first-child{background:#eaf1fb;font-weight:700;width:42%}
 @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.apps{grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){</style><script>
-/* ===== AminTechNews Version 2.7 ===== */
+/* ===== AminTechNews Version 2.8 ===== */
 const BIKE_MODELS={"Aprilia": ["RS4 125", "FX 125", "FX 150", "Cafe 150", "GPR 150", "Terra 150", "SR 125", "SR 150", "SR 150 ABS", "SR Storm 125", "SXR 160 Fi ABS"], "Bajaj": ["CT 100 ES", "Platina 100 ES", "Platina 110 H", "Discover 110", "Discover 125", "Pulsar 150", "Pulsar NS125", "Pulsar NS160", "Pulsar N160", "Pulsar N250", "Pulsar F250", "Avenger 160", "Avenger 220", "Dominar 250", "Dominar 400"], "CFMOTO": ["150SC", "150 Aura", "CF Lite 230 Dual", "250 Dual", "250CL-C", "250SR", "250NK", "300SR", "300NK", "450SR"], "Dayun": ["Defender 150"], "GPX": ["Raptor 165", "Demon GR165R", "Demon GR165RR 4V ABS", "Demon GR 250R", "Gentleman 200", "Legend 150"], "Green Tiger": ["JR Lite Vive", "JR Lite Sprint", "JR Lite Fenix", "JR Vive", "JR V2", "JR Falcon", "JR Sprint", "JR Fenix"], "H Power": ["CRZ 165", "Zephyr 150", "Fighter 150"], "Hero": ["HF Deluxe", "Splendor Plus", "Passion Xpro", "Glamour 125", "Xtreme 125R", "Hunk 150", "Hunk 160R", "Thriller 160R", "Xtreme 160R", "Xtreme 160R 4V", "Karizma XMR 210", "XPulse 200 4V", "Xtreme 250R", "Pleasure (scooter)", "Maestro Edge (scooter)"], "Honda": ["Shine 100", "Shine 100 DX", "Dream 110", "Livo 110", "SP 125", "SP 160", "X Blade 160", "CB Hornet 160R", "Hornet 2.0", "NX 200", "CB150R Exmotion", "CB150X", "CBR 150R", "Dio (scooter)"], "Hundai": ["GL 150"], "KTM": ["125 Duke", "RC 125", "200 Duke", "250 Duke", "390 Duke", "390 Adventure X", "RC 200", "RC 390"], "Kawasaki": ["Ninja 125", "Z125", "KLX 150", "Versys-X 300"], "Keeway": ["RKS 150", "K-Light 150", "Superlight 200"], "Lifan": ["KPR 165 EFI", "KPR 150", "KP 150", "KPT 150", "X-Pect 200"], "Pegasus": ["Victory 100", "Fabio 125", "Evo 150R"], "QJ Motor": ["SRV 160", "SRK 180 S", "SRK 250"], "REVOO": ["A11", "C32", "E52"], "Roadmaster": ["Rapido 165", "Prime 100", "Velocity 150"], "Royal Enfield": ["Hunter 350", "Classic 350", "Meteor 350", "Bullet 350", "Himalayan 450", "Guerrilla 450"], "Runner": ["RT 80", "AD80S", "Royal+ V2", "Cheeta 100", "F100-6A", "Bullet 100", "Turbo 125", "Knight Rider 150", "Xtreet 150", "Bolt 165R", "Renegade Commando 150", "Renegade Sport 150"], "Suzuki": ["Hayate EP 110", "GSX 125", "Gixxer 155", "Gixxer SF", "Gixxer Fi ABS", "Gixxer SF Fi ABS", "GSX-S150", "GSX-R150", "Bandit 150", "Intruder 150", "Gixxer 250", "Gixxer SF 250", "Access 125 (scooter)"], "Syntax": ["Lima", "Rayo", "Avento", "Cruze-G"], "TAILG": ["Orca F50", "Green Bird A1", "Rabbit F52"], "TVS": ["XL 100", "Radeon 110", "Metro Plus", "Raider 125", "Apache RTR 160", "Apache RTR 160 4V", "Apache RTR 200 4V", "Ronin 225", "Wego 110 (scooter)", "Jupiter 110 (scooter)", "Ntorq 125 (scooter)"], "VMOTO": ["CPx", "TC Max", "VS1"], "Victor-R": ["Cafe Racer 125", "Classic 150"], "Walton": ["Xplore 140", "Fusion 125", "Takyon Leo", "Takyon Fusion series (electric)"], "Yadea": ["Mia", "GT12", "Ruibin", "GT25", "K2", "GT60"], "Yamaha": ["Saluto 125", "FZ V2", "FZS V2", "FZ V3", "FZS V3", "FZS FI Hybrid", "FZ 25", "MT-15 V2", "R15 V3", "R15 V4", "R15M", "XSR 155", "Aerox 155 (scooter)", "Ray ZR 125 (scooter)", "Fascino 125 (scooter)"], "ZEEHO": ["AE6", "AE8", "MO1"], "Znen": ["T6", "Aurora 150 (scooter)"], "Zontes": ["ZT155 U", "ZT155 U1", "ZT155 GK", "155 G1", "GK 165ZR", "U1 165ZR"]};
 const MOBILE_BRANDS=['Apple','HONOR','Huawei','Infinix','Motorola','Nokia','Nothing','OnePlus','Oppo','Pixel','Realme','Redmi','Samsung','Symphony','Tecno','Vivo','Walton','Xiaomi'];
 function v2esc(s){return esc(s==null?'':s);}
@@ -587,7 +594,7 @@ const _loadRemote=loadRemote;loadRemote=async function(){const r=await _loadRemo
 (function(){const t1=document.getElementById('tick1');if(t1&&t1.parentElement){t1.parentElement.style.background='#0a7a42';t1.style.color='#fff';}showCatFields('');render();loadRemote();})();
 </script>
 <script>
-/* ===== AminTechNews Version 2.7: save fix + showroom system ===== */
+/* ===== AminTechNews Version 2.8: save fix + showroom system ===== */
 window.SHOWROOMS=window.SHOWROOMS||[];
 function cleanModel(v){let t=String(v||'').trim();while(/^model\s*:\s*/i.test(t))t=t.replace(/^model\s*:\s*/i,'').trim();return t;}
 function postTitle(p){if(!p)return'';let t=(lang==='bn')?(p.t_bn||p.t||''):(p['t_'+lang]||p.t_bn||p.t||'');t=String(t).replace(/Model:\s*Model:/gi,'Model:');if(p.brand&&p.model){const m=cleanModel(p.model);if(m&&t.toLowerCase().includes('model:'))t=t.replace(/Model:\s*/i,'').replace(/\s{2,}/g,' ').trim();}return t;}
@@ -793,7 +800,7 @@ render();
 </script>
 
 <script>
-/* ===== AminTechNews Version 2.7: related-post links + link manager ===== */
+/* ===== AminTechNews Version 2.8: related-post links + link manager ===== */
 /*PURE26-START*/
 function esc26(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function hash26(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
@@ -1135,6 +1142,231 @@ window.showCatFields=function(cat){
  fillModels();
 };
 showCatFields(window._catPicked?document.getElementById('aCat').value:'');
+})();
+</script>
+
+<script>
+/* ===== AminTechNews Version 2.8: manual cc, share, search, price filter, backup ===== */
+(function(){
+"use strict";
+function esc28(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function postUrl28(p){return location.origin+location.pathname+'?post='+encodeURIComponent(p.id||'');}
+
+
+/* guard: pickCat called without button (Edit flow) */
+var _pick28=window.pickCat;
+if(_pick28)window.pickCat=function(v,btn){
+  if(!btn)btn=document.querySelector('#catBtns button[data-cat="'+v+'"]')||document.createElement('button');
+  return _pick28(v,btn);
+};
+
+/* ---------- 1. Manual cc box (overrides dropdown) ---------- */
+var ccSel=document.getElementById('aCc');
+if(ccSel&&!document.getElementById('aCcManual')){
+  var lab=document.createElement('label');lab.textContent='অথবা cc নিজে লিখুন (যেমন: 149cc / 164.82cc)';
+  var inp=document.createElement('input');inp.id='aCcManual';inp.placeholder='যেমন: 149cc';
+  inp.style.cssText='width:100%;padding:10px;margin:4px 0 10px;border:1.5px solid #d7e0f0;border-radius:10px';
+  ccSel.after(inp);ccSel.after(lab);
+  inp.oninput=function(){
+    var v=inp.value.trim();if(!v)return;
+    if(!/cc$/i.test(v)&&/^[0-9০-৯.]+$/.test(v))v=v+'cc';
+    var found=[].some.call(ccSel.options,function(o){return o.value===v;});
+    if(!found){var o=document.createElement('option');o.textContent=v;o.value=v;ccSel.appendChild(o);}
+    ccSel.value=v;
+  };
+  ccSel.onchange=function(){var m=document.getElementById('aCcManual');if(m&&m.value.trim()&&m.value.trim()!==ccSel.value)m.value='';};
+}
+/* show manual cc only for Bike: wrap showCatFields */
+var _showCat28=window.showCatFields;
+window.showCatFields=function(cat){
+  if(_showCat28)_showCat28(cat);
+  var m=document.getElementById('aCcManual');if(!m)return;
+  var on=(cat==='bike');m.style.display=on?'':'none';
+  var l=m.previousElementSibling;if(l&&l.tagName==='LABEL')l.style.display=on?'':'none';
+};
+/* Edit: prefill cc (dropdown + manual box) */
+var _edit28=window.adminEditPost;
+if(_edit28)window.adminEditPost=function(i){
+  _edit28(i);
+  var p=POSTS[i];if(!p)return;
+  var cc=p.cc||(p.specs&&p.specs.cc)||'';
+  var m=document.getElementById('aCcManual'),s=document.getElementById('aCc');
+  if(m)m.value=cc||'';
+  if(s&&cc){var f=[].some.call(s.options,function(o){return o.value===cc;});
+    if(!f){var o=document.createElement('option');o.textContent=cc;o.value=cc;s.appendChild(o);}s.value=cc;}
+  if(window.showCatFields)window.showCatFields(p.cat||'');
+};
+/* Edit save: also save changed cc for bike posts */
+var _add28=window.adminAdd;
+if(_add28)window.adminAdd=async function(){
+  var editIdx=(typeof window._editIdx==='number')?window._editIdx:-1;
+  var p=(editIdx>=0)?POSTS[editIdx]:null;
+  var m=document.getElementById('aCcManual'),s=document.getElementById('aCc');
+  var cc=p&&p.cat==='bike'?((m&&m.value.trim())||(s&&s.value)||''):'';
+  if(cc&&!/cc$/i.test(cc)&&/^[0-9০-৯.]+$/.test(cc))cc=cc+'cc';
+  var pid=p?p.id:null, oldCc=p?(p.cc||(p.specs&&p.specs.cc)||''):'';
+  await _add28();
+  if(p&&cc&&cc!==oldCc){
+    var q=POSTS.find(function(x){return x.id===pid;});
+    if(q){q.cc=cc;q.specs=q.specs||{};q.specs.cc=cc;
+      try{await saveRemote();await loadRemote();render();adminList();}catch(e){}}
+  }
+};
+
+/* ---------- 7. Admin backup download ---------- */
+window.adminBackup28=function(){
+  var data={site:'AminTechNews',exportedAt:new Date().toISOString(),
+    posts:(typeof POSTS!=='undefined'?POSTS:[]),
+    showrooms:window.SHOWROOMS||[],
+    headline:(typeof HEADLINE!=='undefined'?HEADLINE:''),
+    ticker:(typeof TICKER!=='undefined'?TICKER:'')};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='amintechnews-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+};
+var adminBox=document.getElementById('adminBox');
+if(adminBox&&!document.getElementById('backupBtn28')){
+  var bb=document.createElement('button');bb.id='backupBtn28';bb.type='button';
+  bb.textContent='⬇️ Backup download (সব post + showroom)';
+  bb.style.cssText='width:100%;background:#123a6d;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800;margin:0 0 14px;cursor:pointer';
+  bb.onclick=window.adminBackup28;
+  var logoutBtn=adminBox.querySelector('button[onclick="adminLogout()"]');
+  if(logoutBtn)logoutBtn.after(bb);else adminBox.prepend(bb);
+}
+
+/* ---------- 5. Search box (all categories, clear, no-results) ---------- */
+var searchInput=document.getElementById('siteSearch');
+if(searchInput&&!document.getElementById('searchClear28')){
+  searchInput.parentElement.style.display='flex';searchInput.parentElement.style.gap='8px';
+  searchInput.style.flex='1';
+  var clr=document.createElement('button');clr.id='searchClear28';clr.type='button';clr.textContent='✕ মুছুন';
+  clr.style.cssText='background:#c0392b;color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer;display:none';
+  clr.onclick=function(){searchInput.value='';window.siteFilter();searchInput.focus();};
+  searchInput.after(clr);
+}
+window.siteFilter=function(){
+  var q=(document.getElementById('siteSearch').value||'').trim().toLowerCase();
+  var clr=document.getElementById('searchClear28');if(clr)clr.style.display=q?'':'none';
+  if(!q){render();return;}
+  var hits=POSTS.filter(function(p){
+    if(p.cat==='gallery')return false;
+    var hay=[p.t,p.t_bn,p.t_en,p.brand,p.model,p.p,p.p_bn,p.price,p.hashtags].join(' ').toLowerCase();
+    return q.split(/\s+/).every(function(w){return hay.includes(w);});
+  });
+  document.getElementById('content').innerHTML='<h2 class="sec">🔍 খোঁজার ফলাফল ('+hits.length+')</h2>'+
+    (hits.length?'<div class="grid">'+hits.map(function(p){return cardHtml(p);}).join('')+'</div>'
+      :'<p style="padding:16px;background:#fff;border-radius:12px">কিছু পাওয়া যায়নি 😔 অন্য নাম লিখে চেষ্টা করুন।<br><small>No results found. Try another name.</small></p>');
+};
+
+/* ---------- 6. Price filter (Bike / Mobile) ---------- */
+var RANGES28={
+  bike:[['all','সব দাম'],['0-100000','১ লাখের নিচে'],['100000-200000','১–২ লাখ'],['200000-300000','২–৩ লাখ'],['300000-','৩ লাখের উপরে']],
+  mobile:[['all','সব দাম'],['0-15000','১৫ হাজারের নিচে'],['15000-25000','১৫–২৫ হাজার'],['25000-40000','২৫–৪০ হাজার'],['40000-','৪০ হাজারের উপরে']]
+};
+window._priceRange28={bike:'all',mobile:'all'};
+window.priceNum28=function(p){
+  var bn='০১২৩৪৫৬৭৮৯';
+  var t=String((p&&p.price)||'').replace(/[০-৯]/g,function(d){return bn.indexOf(d);}).replace(/,/g,'');
+  var lakh=t.match(/([0-9]+(?:\.[0-9]+)?)\s*(লাখ|lakh|lac)/i);
+  if(lakh)return Math.round(parseFloat(lakh[1])*100000);
+  var nums=t.match(/[0-9]+(?:\.[0-9]+)?/g);
+  if(!nums)return 0;
+  var vals=nums.map(Number).filter(function(n){return n>=1000;});
+  return vals.length?Math.min.apply(null,vals):0;
+};
+window.setPriceRange28=function(cat,val){window._priceRange28[cat]=val;render();};
+var _render28=window.render;
+window.render=function(){
+  _render28();
+  if(cur!=='bike'&&cur!=='mobile')return;
+  var content=document.getElementById('content');if(!content)return;
+  var sel=window._priceRange28[cur]||'all';
+  var bar='<div id="priceFilter28" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px">'+
+    RANGES28[cur].map(function(r){
+      var on=r[0]===sel;
+      return '<button type="button" onclick="setPriceRange28(\''+cur+'\',\''+r[0]+'\')" style="border:1.5px solid '+(on?'#0a7a42':'#d7e0f0')+';background:'+(on?'#0a7a42':'#fff')+';color:'+(on?'#fff':'#16233c')+';border-radius:20px;padding:8px 14px;font-weight:800;cursor:pointer">💰 '+r[1]+'</button>';
+    }).join('')+'</div>';
+  content.insertAdjacentHTML('afterbegin',bar);
+  if(sel==='all')return;
+  var parts=sel.split('-'),lo=Number(parts[0])||0,hi=parts[1]?Number(parts[1]):Infinity;
+  var visible=0;
+  content.querySelectorAll('.card[data-post]').forEach(function(card){
+    var p=POSTS[+card.dataset.post];var n=p?window.priceNum28(p):0;
+    var show=n>0&&n>=lo&&n<hi;
+    card.style.display=show?'':'none';if(show)visible++;
+  });
+  if(!visible)content.insertAdjacentHTML('beforeend','<p style="padding:16px;background:#fff;border-radius:12px">এই দামে এখনো post নাই।<br><small>No posts in this price range yet.</small></p>');
+};
+
+
+/* Gallery removed everywhere (data kept in database/backup, never shown) */
+window.hashtagGo=function(tag){
+  var d=document.getElementById('detail');if(d)d.remove();
+  var hits=POSTS.filter(function(x){return x.cat!=='gallery'&&postTags(x).map(function(t){return t.toLowerCase();}).includes(String(tag).toLowerCase());});
+  cur='all';render();
+  document.getElementById('content').innerHTML='<h2 class="sec">'+esc28(tag)+'</h2>'+
+    (hits.length?'<div class="grid">'+hits.map(function(x){return cardHtml(x);}).join('')+'</div>':'<p style="padding:16px">এই hashtag-এ এখনো post নাই।</p>');
+  window.scrollTo(0,0);
+};
+
+/* ---------- 2 + 4. Share buttons + share preview meta ---------- */
+function setMeta28(prop,val){
+  var el=document.querySelector('meta[property="'+prop+'"]')||document.querySelector('meta[name="'+prop+'"]');
+  if(!el){el=document.createElement('meta');
+    if(prop.indexOf('og:')===0)el.setAttribute('property',prop);else el.setAttribute('name',prop);
+    document.head.appendChild(el);}
+  el.setAttribute('content',val);
+}
+window.copyLink28=function(url,btn){
+  function done(){if(btn){var old=btn.textContent;btn.textContent='✅ Link copy হয়েছে';setTimeout(function(){btn.textContent=old;},2000);}}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){prompt('Link copy করুন:',url);}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(fallback);
+  else fallback();
+};
+window.shareMessenger28=function(url,btn){
+  /* Messenger has no official web share URL without an app id; try app link, copy as fallback */
+  window.copyLink28(url,btn);
+  location.href='fb-messenger://share?link='+encodeURIComponent(url);
+};
+var _open28=window.openPost;
+window.openPost=function(i){
+  if(POSTS[i]&&POSTS[i].cat==='gallery')return;
+  _open28(i);
+  var p=POSTS[i];if(!p)return;
+  var d=document.getElementById('detail');if(!d||d.querySelector('#shareBox28'))return;
+  var url=postUrl28(p),title=postTitle(p);
+  /* best-effort per-post preview (some apps read this; crawlers may not run JS) */
+  document.title=title+' — AminTechNews';
+  setMeta28('og:title',title+' — AminTechNews');
+  setMeta28('og:description',String(p.p_bn||p.p||title).slice(0,180));
+  setMeta28('og:url',url);
+  setMeta28('twitter:title',title+' — AminTechNews');
+  setMeta28('twitter:description',String(p.p_bn||p.p||title).slice(0,180));
+  var img=(p.imgs&&p.imgs[0])||p.img||'';
+  if(/^https?:\/\//.test(img)){setMeta28('og:image',img);setMeta28('twitter:image',img);setMeta28('twitter:card','summary_large_image');}
+  var back=d.querySelector('button');
+  if(back)back.addEventListener('click',function(){document.title='AminTechNews — মোবাইল, বাইক, খবর';});
+  var wa='https://wa.me/?text='+encodeURIComponent(title+'\n'+url);
+  var fb='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+  var btnStyle='flex:1 1 42%;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#fff;border:0;border-radius:12px;padding:12px 8px;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer;min-width:130px';
+  var html='<div class="dcard" id="shareBox28"><h2>📤 Share করুন</h2>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:10px">'+
+    '<a href="'+esc28(wa)+'" target="_blank" rel="noopener" style="'+btnStyle+';background:#25d366">💬 WhatsApp</a>'+
+    '<button type="button" onclick="shareMessenger28(\''+esc28(url)+'\',this)" style="'+btnStyle+';background:#0084ff">💙 Messenger</button>'+
+    '<a href="'+esc28(fb)+'" target="_blank" rel="noopener" style="'+btnStyle+';background:#1877f2">f Facebook</a>'+
+    '<button type="button" onclick="copyLink28(\''+esc28(url)+'\',this)" style="'+btnStyle+';background:#123a6d">🔗 Link copy</button>'+
+    '</div><small style="display:block;margin-top:8px;color:#5a6a86">Messenger না খুললে link copy হয়ে যাবে — Messenger-এ paste করে পাঠান।</small></div>';
+  var first=d.querySelector('.dcard');
+  if(first)first.insertAdjacentHTML('afterend',html);
+  else{var wrap=d.firstElementChild;if(wrap)wrap.insertAdjacentHTML('beforeend',html);}
+};
 })();
 </script>
 </body>
