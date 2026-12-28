@@ -97,7 +97,7 @@ function gmailSignup2(){const e=document.getElementById('gmailInput').value.trim
 </div>
 <script>
 let MS=[];
-function menuSearch(t,items){MS=items;const b=document.getElementById('menuSearchBox');b.style.display='block';document.getElementById('msTitle').textContent=t;document.getElementById('msInput').value='';msFilter();setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'start'}),50);}
+function menuSearch(t,items){MS=items;const b=document.getElementById('menuSearchBox');b.style.display='block';document.getElementById('msTitle').textContent=t;document.getElementById('msInput').value='';msFilter();setTimeout(()=>{const m=document.getElementById('sideMenu');m.scrollTo({top:b.offsetTop-10,behavior:'smooth'});},50);}
 function msFilter(){const q=document.getElementById('msInput').value.toLowerCase();document.getElementById('msList').innerHTML=MS.filter(x=>x.toLowerCase().includes(q)).map(x=>'<p onclick="msPick(\''+x+'\')" style="padding:12px;border-bottom:1px solid #e3e9f5;cursor:pointer;font-weight:700">'+x+' ›</p>').join('')||'<p>পাওয়া যায়নি</p>';}
 function msPick(x){document.getElementById('sideMenu').style.left='-320px';const _al={Dhaka:'ঢাকা',Chattogram:'চট্টগ্রাম',Sylhet:'সিলেট',Sunamganj:'সুনামগঞ্জ',Khulna:'খুলনা',Rajshahi:'রাজশাহী',Barishal:'বরিশাল',Cumilla:'কুমিল্লা',Mymensingh:'ময়মনসিংহ'};const hits=POSTS.filter(p=>{const j=JSON.stringify(p).toLowerCase();return j.includes(x.toLowerCase())||(_al[x]&&j.includes(_al[x]));});cur='all';render();const c=document.getElementById('content');c.innerHTML='<h2 class="sec">🔍 '+x+'</h2>'+(hits.length?'<div class="grid">'+hits.map(p=>cardHtml(p)).join('')+'</div>':'<p style="padding:16px">এই নামে এখনো post নাই। Admin থেকে post দিলে এখানে আসবে।</p>');window.scrollTo(0,0);}
 </script>
