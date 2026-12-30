@@ -1,0 +1,56 @@
+name: Auto sitemap
+on:
+  schedule:
+    - cron: "30 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build sitemap.xml from live posts
+        run: |
+          python3 - <<'PY'
+          import re, json, urllib.request, urllib.parse
+          from xml.sax.saxutils import escape
+          html = open('index.html', encoding='utf-8').read()
+          m = re.search(r'createClient\("(https://[^"]+\.supabase\.co)","([^"]+)"\)', html)
+          if not m:
+              raise SystemExit('Supabase address not found in index.html; sitemap left unchanged')
+          base, key = m.groups()
+          req = urllib.request.Request(
+              base + '/rest/v1/site_data?select=content&id=eq.1',
+              headers={'apikey': key, 'Authorization': 'Bearer ' + key})
+          data = json.load(urllib.request.urlopen(req, timeout=30))
+          posts = data[0]['content'].get('posts', [])
+          ids = []
+          for p in posts:
+              pid = str(p.get('id', '')).strip()
+              if pid and pid not in ids:
+                  ids.append(pid)
+          if len(ids) < 10:
+              raise SystemExit('Too few posts returned; sitemap left unchanged')
+          urls = ['https://amintechnews.com/']
+          urls += ['https://amintechnews.com/?post=' + urllib.parse.quote(i, safe='-') for i in ids]
+          urls += ['https://amintechnews.com/' + f for f in
+                   ('privacy.html', 'terms.html', 'about.html', 'disclaimer.html', 'cookie.html')]
+          out = ['<?xml version="1.0" encoding="UTF-8"?>',
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          out += [f'  <url><loc>{escape(u)}</loc></url>' for u in urls]
+          out.append('</urlset>')
+          open('sitemap.xml', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+          print(f'sitemap.xml written with {len(urls)} links')
+          PY
+      - name: Commit only if changed
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "No change"
+          else
+            git config user.name "amintechnews-auto"
+            git config user.email "actions@github.com"
+            git add sitemap.xml
+            git commit -m "Auto-update sitemap.xml"
+            git push
+          fi
