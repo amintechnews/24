@@ -35,7 +35,15 @@ jobs:
           urls = ['https://amintechnews.com/']
           urls += ['https://amintechnews.com/?post=' + urllib.parse.quote(i, safe='-') for i in ids]
           urls += ['https://amintechnews.com/' + f for f in
-                   ('privacy.html', 'terms.html', 'about.html', 'disclaimer.html', 'cookie.html')]
+                   ('privacy.html', 'terms.html', 'about.html', 'disclaimer.html', 'cookie.html',
+                   'bajaj-showroom-in-bangladesh.html',
+                   'honda-showroom-in-bangladesh.html',
+                   'yamaha-showroom-in-bangladesh.html',
+                   'suzuki-showroom-in-bangladesh.html',
+                   'tvs-showroom-in-bangladesh.html',
+                   'hero-showroom-in-bangladesh.html',
+                   'royal-enfield-showroom-in-bangladesh.html',
+                   'aprilia-showroom-in-bangladesh.html')]
           out = ['<?xml version="1.0" encoding="UTF-8"?>',
                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
           out += [f'  <url><loc>{escape(u)}</loc></url>' for u in urls]
