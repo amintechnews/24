@@ -73,6 +73,9 @@ main,header,footer{max-width:1100px;margin-left:auto;margin-right:auto}
 #detail{overflow-x:hidden!important;overflow-y:auto!important}#detail>div{width:100%;max-width:820px}.dcard{overflow-wrap:anywhere;word-break:break-word;max-width:100%}p,h1,h2,h3{overflow-wrap:anywhere}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6341581298231303" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"AminTechNews","url":"https://amintechnews.com/","publisher":{"@type":"Person","name":"Abdul Amin"},"sameAs":["https://www.facebook.com/probashiaminofficial","https://www.youtube.com/@probashiaminofficial","https://www.instagram.com/probashiaminofficial","https://www.tiktok.com/@probashiaminofficial","https://www.videosafeapp.com"]}
+</script>
 </head>
 <body>
 
@@ -1667,5 +1670,653 @@ window.render=function(){
 if(typeof render==='function')render();
 })();
 </script>
+<!-- ===== AminTechNews Version 4.0 (1 Jan 2027): dark green + gold design, 4 top buttons,
+     home 8+8+8 + View Now, All APK at very bottom, every side-menu button working,
+     mobile showroom (visitor + Admin), post location badge (Bangladesh / Abu Dhabi UAE),
+     visitor cache (egress fix), smaller images on save, loading message ===== -->
+<style>
+body{background:#f7f5ec}
+header{background-image:linear-gradient(rgba(3,38,24,.86),rgba(3,38,24,.92)),url("AminTechNews%20logo.webp");background-size:cover;background-position:center;border-bottom:3px solid #d4af37}
+.logo{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid rgba(212,175,55,.75);border-radius:14px;padding:6px 16px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow:visible}
+nav button{flex:none;padding:11px 2px;font-size:14px;font-weight:800;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(212,175,55,.7);border-radius:14px;cursor:pointer;white-space:nowrap}
+nav button.on{background:#d4af37;color:#04301e;border-color:#d4af37}
+.hero{background-image:linear-gradient(rgba(3,38,24,.82),rgba(6,61,38,.88)),url("AminTechNews%20logo.webp");background-size:cover;background-position:center;border:2px solid #d4af37;border-radius:16px}
+.card{border:1.5px solid #e6dcae;border-radius:14px;overflow:hidden}
+h2.sec{color:#04301e;border-bottom:3px solid #d4af37;padding-bottom:6px}
+.price{color:#0a6b3a;font-weight:900}
+footer{background:#04301e!important;color:#f5eeda;border-top:3px solid #d4af37}
+#sideMenu{background:linear-gradient(180deg,#04301e,#065f36);color:#fff}
+#sideMenu h3{color:#fff}
+#sideMenu>div button,#sideMenu button.v4menu{width:100%;padding:15px;border-radius:14px;border:1.5px solid rgba(212,175,55,.8);background:rgba(255,255,255,.10);color:#fff;font-weight:800;text-align:left;font-size:16px;cursor:pointer}
+#sideMenu button.v4menu:active{background:#d4af37;color:#04301e}
+#msList p{color:#fff;border-bottom:1px solid rgba(255,255,255,.25)}
+.viewNow40{display:block;width:100%;margin:12px 0 22px;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,#065f36,#04301e);color:#f5c542;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(4,48,30,.35)}
+.locBadge40{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:20px;font-weight:900;font-size:13px}
+.locBD40{background:#e6f4ea;color:#065f36;border:1.5px solid #0a7a42}
+.locUAE40{background:#fff4d6;color:#7a5b00;border:1.5px solid #d4af37}
+.appsBottom40{max-width:980px;margin:0 auto;padding:0 14px}
+
+/* ===== v4.1 polish (Abdul 1 Jan 16:56: decorate like big sites, showrooms up top) ===== */
+body{background:linear-gradient(180deg,#f3efe0,#fbfaf5 320px)}
+main{max-width:980px;padding:14px 14px 10px}
+header{box-shadow:0 6px 20px rgba(3,38,24,.35);padding:12px 14px 14px}
+.logo{font-size:clamp(24px,7vw,34px);letter-spacing:.2px}
+nav{gap:7px;padding:12px 0 2px}
+nav button{border-radius:999px;padding:12px 2px;font-size:14.5px;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:transform .15s}
+nav button:active{transform:scale(.96)}
+.ticker{background:#fffdf4;border-bottom:1px solid #e6dcae}
+.ticker span{color:#5a4a00}
+.hero{border-radius:20px;padding:26px 20px;box-shadow:0 10px 26px rgba(3,38,24,.30);margin-bottom:14px}
+.hero h1{font-size:clamp(24px,6.5vw,34px);line-height:1.25}
+.hero p{font-size:15px;line-height:1.6}
+#gmailTopBox{background:linear-gradient(135deg,#fff8e1,#fff2c4)!important;border:2px solid #d4af37!important;border-radius:18px!important;box-shadow:0 6px 18px rgba(122,91,0,.15)!important}
+#siteSearch{border:2px solid #0a7a42!important;border-radius:999px!important;padding:14px 18px!important;font-size:16px!important;box-shadow:0 4px 14px rgba(4,48,30,.10)}
+h2.sec{font-size:22px;margin:26px 0 12px;border-bottom:0;border-left:6px solid #d4af37;padding:2px 0 2px 12px;display:flex;align-items:center;gap:8px}
+.grid{gap:14px}
+.card{background:#fff;border:1px solid #e9e2c8;border-radius:18px;box-shadow:0 6px 18px rgba(4,48,30,.10);transition:transform .15s,box-shadow .15s}
+.card:active{transform:scale(.98)}
+.card .thumb{height:150px;background:linear-gradient(135deg,#eef6f0,#fdf6da)}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:13px 14px 15px}
+.card h3{font-size:16.5px;line-height:1.35}
+.card p{font-size:13px;line-height:1.55;color:#5a6a86}
+.tag{background:#e6f4ea;color:#065f36;font-size:11.5px;padding:4px 10px}
+.price{display:inline-block;background:#e6f4ea;border:1.5px solid #0a7a42;border-radius:999px;padding:5px 14px;font-size:16.5px;margin-top:9px}
+.viewNow40{border-radius:999px;padding:17px;font-size:18.5px;background:linear-gradient(135deg,#0a7a42,#04301e);border:2px solid #d4af37}
+#brandAZ button,.brandChip{border-radius:999px!important;border:1.5px solid #d4af37!important;background:#fff!important;color:#04301e!important;font-weight:800!important;padding:10px 16px!important;box-shadow:0 3px 8px rgba(4,48,30,.08)}
+footer{border-radius:22px 22px 0 0;margin-top:28px}
+.showTop41{background:linear-gradient(150deg,#04301e,#065f36 70%);border:2px solid #d4af37;border-radius:20px;padding:18px 16px 16px;margin:14px 0 6px;box-shadow:0 10px 26px rgba(4,48,30,.30);color:#fff}
+.showTop41 h2{font-size:21px;color:#f5c542;margin-bottom:4px}
+.showTop41 .sub{color:#e8f3ec;font-size:14px;line-height:1.6;margin-bottom:13px}
+.showGrid41{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.showGrid41 a{display:block;background:rgba(255,255,255,.12);border:1.5px solid rgba(212,175,55,.85);border-radius:14px;padding:12px 6px;text-align:center;color:#fff;text-decoration:none;font-weight:900;font-size:14.5px;line-height:1.35}
+.showGrid41 a small{display:block;color:#f5c542;font-weight:800;font-size:12px;margin-top:3px}
+.showGrid41 a:active{background:#d4af37;color:#04301e}
+.showMob41{display:block;width:100%;margin-top:11px;background:#d4af37;color:#04301e;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:900;cursor:pointer}
+.stats41{display:flex;gap:9px;margin-top:13px}
+.stats41 div{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 4px;text-align:center}
+.stats41 b{display:block;font-size:19px;color:#f5c542}
+.stats41 span{font-size:12px;color:#e8f3ec}
+@media(max-width:640px){
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .card .thumb{height:104px}
+ .card .bd{padding:10px 11px 12px}
+ .card h3{font-size:14.5px}
+ .card p{font-size:12px}
+ .price{font-size:14.5px;padding:4px 10px}
+ .showGrid41{grid-template-columns:repeat(2,1fr)}
+ .apps{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+<script>
+(function(){
+"use strict";
+function esc40(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var isAdminPage=/Admin\.html/i.test(location.pathname);
+window.MOBILE_SHOWROOMS=window.MOBILE_SHOWROOMS||[];
+
+/* ---------- footer version + brand showroom page links (SEO internal links) ---------- */
+try{
+  var ft=document.querySelector('footer');
+  if(ft){
+    ft.innerHTML=ft.innerHTML.replace('Version 3.3 © 2026','Version 4.0 © 2027');
+    var brands40=[['bajaj','Bajaj'],['honda','Honda'],['yamaha','Yamaha'],['suzuki','Suzuki'],['tvs','TVS'],['hero','Hero'],['royal-enfield','Royal Enfield'],['aprilia','Aprilia']];
+    var bl=document.createElement('div');
+    bl.style.cssText='margin-top:12px;font-size:13px;line-height:2';
+    bl.innerHTML='🏬 Motorcycle Showroom in Bangladesh:<br>'+brands40.map(function(b){
+      return '<a href="https://amintechnews.com/'+b[0]+'-showroom-in-bangladesh.html" style="color:#f5c542;text-decoration:none;font-weight:700">'+b[1]+' Showroom</a>';
+    }).join(' • ');
+    ft.appendChild(bl);
+  }
+  var smFoot=document.querySelector('#sideMenu');
+  if(smFoot)smFoot.innerHTML=smFoot.innerHTML.replace('AminTechNews © 2026','AminTechNews © 2027');
+}catch(e){}
+
+/* ---------- loading message instead of blank ---------- */
+try{
+  var c0=document.getElementById('content');
+  if(c0&&!c0.querySelector('.card')&&!(typeof POSTS!=='undefined'&&POSTS.length)){
+    c0.innerHTML='<div id="loading40" style="text-align:center;padding:44px 16px;background:#fff;border:1.5px solid #e6dcae;border-radius:16px"><div style="font-size:34px">⏳</div><b style="font-size:18px;color:#04301e">Post আসছে, একটু অপেক্ষা করুন...</b><p style="margin-top:6px;color:#5b6b84">Loading posts, please wait...</p></div>';
+  }
+}catch(e){}
+
+/* ---------- top buttons: only Bike / Mobile / News / All APK, one line ---------- */
+window.renderNav=function(){
+  var items=[['bike','🏍️ Bike'],['mobile','📱 Mobile'],['news','📰 News'],['apps','📲 All APK']];
+  document.getElementById('nav').innerHTML=items.map(function(x){
+    return '<button class="'+(cur===x[0]?'on':'')+'" onclick="cur=\''+x[0]+'\';render();window.scrollTo({top:0,behavior:\'smooth\'})">'+x[1]+'</button>';
+  }).join('');
+};
+try{
+  var logoEl=document.querySelector('.logo');
+  if(logoEl){logoEl.style.cursor='pointer';logoEl.title='Home';logoEl.addEventListener('click',function(){cur='all';render();window.scrollTo({top:0,behavior:'smooth'});});}
+}catch(e){}
+
+/* ---------- home: newest 8+8+8, big View Now, All APK at very bottom ---------- */
+function hideApps40(){var o=document.querySelector('.appsBottom40');if(o)o.remove();}
+window._hideApps40=hideApps40;
+var _render40=window.render;
+window.render=function(){
+  _render40();
+  var content=document.getElementById('content');if(!content)return;
+  content.querySelectorAll('img').forEach(function(im){im.loading='lazy';im.decoding='async';});
+  if(cur!=='all'){hideApps40();return;}
+  if(typeof POSTS!=='undefined'&&!POSTS.length){
+    content.innerHTML='<div id="loading40" style="text-align:center;padding:44px 16px;background:#fff;border:1.5px solid #e6dcae;border-radius:16px"><div style="font-size:34px">⏳</div><b style="font-size:18px;color:#04301e">Post আসছে, একটু অপেক্ষা করুন...</b><p style="margin-top:6px;color:#5b6b84">Loading posts, please wait...</p></div>';
+    hideApps40();return;
+  }
+  var heads=Array.prototype.slice.call(content.querySelectorAll('h2.sec'));
+  heads.forEach(function(h){
+    var t=h.textContent;
+    var cat=/All APK/.test(t)?'apps':(/Mobile|মোবাইল/.test(t)?'mobile':(/Bike|বাইক/.test(t)?'bike':(/News|নিউজ/.test(t)?'news':null)));
+    if(!cat)return;
+    var grid=h.nextElementSibling;
+    if(!grid||!grid.classList||!grid.classList.contains('grid'))return;
+    if(cat==='apps'){
+      hideApps40();
+      var wrap=document.createElement('div');wrap.className='appsBottom40';
+      wrap.appendChild(h);wrap.appendChild(grid);
+      var az=document.getElementById('brandAZ');
+      if(az&&az.parentNode)az.parentNode.insertBefore(wrap,az.nextSibling);
+      else content.appendChild(wrap);
+    }else{
+      Array.prototype.slice.call(grid.children).slice(8).forEach(function(c){c.remove();});
+      var btn=document.createElement('button');
+      btn.type='button';btn.className='viewNow40';btn.textContent='View Now — সব দেখুন ›';
+      btn.addEventListener('click',(function(cc){return function(){cur=cc;render();window.scrollTo({top:0,behavior:'smooth'});};})(cat));
+      grid.after(btn);
+    }
+  });
+};
+
+/* brand/hashtag/showroom pages replace content: hide the bottom All APK block there */
+['brandGo','hashtagGo','showroomPage'].forEach(function(fn){
+  var orig=window[fn];
+  if(typeof orig==='function')window[fn]=function(){hideApps40();window._msPageOpen=false;return orig.apply(this,arguments);};
+});
+
+/* ---------- location badge on cards ---------- */
+function locBadge40(p){
+  if(!p||(p.cat!=='bike'&&p.cat!=='mobile'))return '';
+  if(p.location==='uae')return '<span class="locBadge40 locUAE40">🇦🇪 আবুধাবি (UAE)-র দাম</span>';
+  return '<span class="locBadge40 locBD40">🇧🇩 বাংলাদেশের দাম</span>';
+}
+window._locBadge40=locBadge40;
+var _card40=window.cardHtml;
+window.cardHtml=function(p){
+  var html=_card40(p);
+  var badge=locBadge40(p);
+  if(badge&&html)html=html.replace(/<\/div><\/div>\s*$/,badge+'</div></div>');
+  return html;
+};
+
+/* ---------- detail page: location badge + mobile showrooms for mobile posts ---------- */
+var _open40=window.openPost;
+window.openPost=function(i){
+  _open40(i);
+  var p=POSTS[i];if(!p)return;
+  var d=document.getElementById('detail');if(!d)return;
+  var badge=locBadge40(p);
+  if(badge&&!d.querySelector('.locBadge40')){
+    var title=d.querySelector('h1,h2');
+    if(title)title.insertAdjacentHTML('afterend','<p>'+badge+'</p>');
+  }
+  if(p.cat==='mobile'&&!d.querySelector('#mobShow40')){
+    var brand=(p.brand||'').trim();
+    var list=(window.MOBILE_SHOWROOMS||[]).filter(function(s){return brand&&(s.brand||'').toLowerCase()===brand.toLowerCase();});
+    var div=document.createElement('div');div.className='dcard';div.id='mobShow40';
+    div.innerHTML='<h2>📱 '+esc40(brand||'Mobile')+' Showroom</h2>'
+      +(list.length?showroomCards(list):'<p style="padding:10px">এই brand-এর মোবাইল শোরুম এখনো যোগ হয়নি।</p>');
+    var wrap=d.firstElementChild;
+    if(wrap)wrap.appendChild(div);
+  }
+};
+
+/* ---------- side menu: every button re-bound and working ---------- */
+var msCat40='bike',msItems40=[];
+window.menuSearch=function(title,items,cat){
+  msCat40=cat||'bike';msItems40=items||[];
+  var b=document.getElementById('menuSearchBox');
+  b.style.display='block';
+  document.getElementById('msTitle').textContent=title;
+  document.getElementById('msInput').value='';
+  window.msFilter();
+  setTimeout(function(){var m=document.getElementById('sideMenu');m.scrollTo({top:b.offsetTop-10,behavior:'smooth'});},60);
+};
+window.msFilter=function(){
+  var q=document.getElementById('msInput').value.toLowerCase();
+  document.getElementById('msList').innerHTML=msItems40.filter(function(x){return x.toLowerCase().includes(q);})
+    .map(function(x){return '<p onclick="msPick(\''+esc40(x).replace(/'/g,"\\'")+'\')" style="padding:13px;border-bottom:1px solid rgba(255,255,255,.25);cursor:pointer;font-weight:800;color:#fff">'+esc40(x)+' ›</p>';}).join('')
+    ||'<p style="padding:12px;color:#fff">পাওয়া যায়নি</p>';
+};
+window.msPick=function(x){
+  document.getElementById('sideMenu').style.left='-320px';
+  hideApps40();
+  if(typeof brandGo==='function')brandGo(msCat40,x);
+  window.scrollTo(0,0);
+};
+function closeMenu40(){document.getElementById('sideMenu').style.left='-320px';}
+try{
+  var menuBtns=Array.prototype.slice.call(document.querySelectorAll('#sideMenu button'));
+  menuBtns.forEach(function(btn){
+    var t=btn.textContent;
+    if(t.indexOf('মোটরসাইকেল ব্র্যান্ড')>=0){
+      btn.removeAttribute('onclick');btn.classList.add('v4menu');
+      btn.addEventListener('click',function(){
+        var list=(typeof BIKE_MODELS!=='undefined')?Object.keys(BIKE_MODELS).sort():[];
+        window.menuSearch('🏍️ মোটরসাইকেল ব্র্যান্ড',list,'bike');
+      });
+    }else if(t.indexOf('মোবাইল ব্র্যান্ড')>=0){
+      btn.removeAttribute('onclick');btn.classList.add('v4menu');
+      btn.addEventListener('click',function(){
+        var list=(typeof MOBILE_BRANDS!=='undefined')?MOBILE_BRANDS.slice():[];
+        window.menuSearch('📱 মোবাইল ব্র্যান্ড',list,'mobile');
+      });
+    }else if(t.indexOf('মোটরসাইকেল শোরুম')>=0){
+      btn.removeAttribute('onclick');btn.classList.add('v4menu');
+      btn.addEventListener('click',function(){hideApps40();window._msPageOpen=false;showroomPage();});
+      /* new: mobile showroom button right after motorcycle showroom */
+      var mb=document.createElement('button');
+      mb.type='button';mb.className='v4menu';mb.textContent='📱 মোবাইলফোন শোরুম জেলা ›';
+      mb.addEventListener('click',function(){window.mobileShowroomPage();});
+      btn.after(mb);
+    }else if(t.indexOf('নিউজ')>=0&&t.indexOf('›')>=0){
+      btn.removeAttribute('onclick');btn.classList.add('v4menu');
+      btn.addEventListener('click',function(){closeMenu40();cur='news';render();window.scrollTo({top:0,behavior:'smooth'});});
+    }else if(t.indexOf('Gmail')>=0){
+      btn.removeAttribute('onclick');btn.classList.add('v4menu');
+      btn.addEventListener('click',function(){
+        closeMenu40();cur='all';render();
+        setTimeout(function(){var g=document.getElementById('gmailTopBox');if(g)g.scrollIntoView({behavior:'smooth'});var inp=document.getElementById('gmailInputTop');if(inp)inp.focus();},80);
+      });
+    }
+  });
+}catch(e){}
+
+/* ---------- mobile showroom visitor page ---------- */
+function msListHtml40(q){
+  var all=window.MOBILE_SHOWROOMS||[];
+  var list=!q?all:all.filter(function(s){return [s.name,s.brand,s.district,s.address].join(' ').toLowerCase().includes(q);});
+  if(!all.length)return '<p style="padding:16px;background:#fff;border-radius:12px">এখনো মোবাইল শোরুম যোগ হয়নি। Admin থেকে যোগ করলে এখানে আসবে ইনশাআল্লাহ।</p>';
+  return '<p style="font-weight:800;margin:6px 0">'+list.length+'টা শোরুম</p>'+showroomCards(list);
+}
+window.mobileShowroomPage=function(){
+  closeMenu40();hideApps40();
+  window._msPageOpen=true;
+  var d=document.getElementById('detail');if(d)d.remove();
+  document.getElementById('content').innerHTML='<h2 class="sec">📱 মোবাইলফোন শোরুম</h2>'
+    +'<input id="msSearch40" type="search" placeholder="🔍 জেলা / শোরুম / Company লিখে search করুন" '
+    +'style="width:100%;box-sizing:border-box;padding:13px 14px;border:2px solid #0a7a42;border-radius:12px;font-size:16px;margin:0 0 12px;background:#fff">'
+    +'<div id="msPage40">'+msListHtml40('')+'</div>';
+  var input=document.getElementById('msSearch40');
+  input.addEventListener('input',function(){
+    document.getElementById('msPage40').innerHTML=msListHtml40(input.value.trim().toLowerCase());
+  });
+  window.scrollTo(0,0);
+  if(!window._mobileLoaded40&&typeof loadRemote==='function'){
+    loadRemote().then(function(){
+      if(window._msPageOpen&&!document.getElementById('msPage40'))window.mobileShowroomPage();
+      else if(window._msPageOpen){var el=document.getElementById('msPage40');if(el)el.innerHTML=msListHtml40('');}
+    }).catch(function(){});
+  }
+};
+
+/* ---------- visitor cache (IndexedDB): repeat visits download only a tiny check ---------- */
+function idb40(mode,fn){
+  return new Promise(function(res){
+    try{
+      var req=indexedDB.open('amintechnews40',1);
+      req.onupgradeneeded=function(){req.result.createObjectStore('kv');};
+      req.onerror=function(){res(null);};
+      req.onsuccess=function(){
+        try{
+          var tx=req.result.transaction('kv',mode);
+          var store=tx.objectStore('kv');
+          fn(store,res);
+        }catch(e){res(null);}
+      };
+    }catch(e){res(null);}
+  });
+}
+function idbGet40(key){return idb40('readonly',function(store,res){var r=store.get(key);r.onsuccess=function(){res(r.result||null);};r.onerror=function(){res(null);};});}
+function idbSet40(key,val){return idb40('readwrite',function(store,res){var r=store.put(val,key);r.onsuccess=function(){res(true);};r.onerror=function(){res(null);};});}
+function applyContent40(content){
+  if(Array.isArray(content.posts)){POSTS.length=0;POSTS.push.apply(POSTS,content.posts.filter(function(p){return !isSamplePost(p);}));}
+  if(content.headline&&!/car|গাড়ি|سيارة|कार/i.test(content.headline)){
+    HEADLINE=content.headline;
+    var h1=document.querySelector('.hero h1');
+    if(h1){h1.innerHTML=/mobile.*bike.*news/i.test(HEADLINE)?'<span style="color:#fff">Mobile</span>, <span style="color:#f5c542">Bike</span> and <span style="color:#37d67a">News</span>':'';if(!/mobile.*bike.*news/i.test(HEADLINE))h1.textContent=HEADLINE;}
+  }
+  if(content.ticker){TICKER=content.ticker;var t1=document.getElementById('tick1');if(t1)t1.innerHTML=TICKER+TICKER;}
+  window.SHOWROOMS=Array.isArray(content.showrooms)?content.showrooms:[];
+  window.MOBILE_SHOWROOMS=Array.isArray(content.mobileShowrooms)?content.mobileShowrooms:[];
+  window._mobileLoaded40=true;
+  window.SOCIAL_LINKS=Array.isArray(content.socialLinks)?content.socialLinks:[];
+  if(window.renderSocialLine)renderSocialLine();
+  if(window.prefillSocialAdmin)prefillSocialAdmin();
+}
+var _load40=window.loadRemote;
+window.loadRemote=async function(force){
+  if(!isAdminPage&&!force&&window.indexedDB){
+    try{
+      var meta=await sb.from('site_data').select('updated_at').eq('id',1).single();
+      var upd=meta&&meta.data&&meta.data.updated_at;
+      if(upd){
+        var cached=await idbGet40('siteCache40');
+        if(cached&&cached.updated_at===upd&&cached.content&&Array.isArray(cached.content.posts)&&cached.content.posts.length){
+          applyContent40(cached.content);
+          window._remoteLoaded=true;
+          if(typeof ensurePostIds==='function')ensurePostIds(POSTS);
+          render();
+          if(!window._deepLinkDone){
+            var id=new URLSearchParams(location.search).get('post');
+            if(id&&POSTS.length){window._deepLinkDone=true;openPostById(id);}
+          }
+          return true;
+        }
+      }
+    }catch(e){}
+  }
+  var r=await _load40();
+  try{
+    var ms=await sb.from('site_data').select('ms:content->mobileShowrooms,updated_at').eq('id',1).single();
+    if(ms&&ms.data){
+      if(Array.isArray(ms.data.ms))window.MOBILE_SHOWROOMS=ms.data.ms;
+      window._mobileLoaded40=true;
+      if(!isAdminPage&&window.indexedDB&&ms.data.updated_at&&POSTS.length){
+        idbSet40('siteCache40',{updated_at:ms.data.updated_at,content:{
+          posts:POSTS,showrooms:window.SHOWROOMS||[],mobileShowrooms:window.MOBILE_SHOWROOMS||[],
+          headline:HEADLINE,ticker:TICKER,socialLinks:window.SOCIAL_LINKS||[]}});
+      }
+    }
+  }catch(e){}
+  return r;
+};
+
+/* ---------- save: include mobileShowrooms so no save can wipe them ---------- */
+window.saveRemote=async function(){
+  if(window._saving)return false;
+  var sess=await sb.auth.getSession();
+  if(!sess.data.session){alert('আগে Admin login করুন');return false;}
+  window._saving=true;setSavingUI(true,'Save হচ্ছে, অপেক্ষা করুন...');
+  try{
+    if(!window._mobileLoaded40){
+      try{
+        var m0=await sb.from('site_data').select('ms:content->mobileShowrooms').eq('id',1).single();
+        if(m0&&m0.data&&Array.isArray(m0.data.ms))window.MOBILE_SHOWROOMS=m0.data.ms;
+        window._mobileLoaded40=true;
+      }catch(e){}
+    }
+    if(!window._remoteLoaded){
+      try{
+        var c=await sb.from('site_data').select('h:content->>headline,t:content->>ticker,s:content->showrooms,sl:content->socialLinks').eq('id',1).single();
+        if(c&&c.data){
+          if(!HEADLINE&&c.data.h)HEADLINE=c.data.h;
+          if(!TICKER&&c.data.t)TICKER=c.data.t;
+          if(!window.SHOWROOMS.length&&Array.isArray(c.data.s))window.SHOWROOMS=c.data.s;
+          if(!(window.SOCIAL_LINKS&&window.SOCIAL_LINKS.length)&&Array.isArray(c.data.sl))window.SOCIAL_LINKS=c.data.sl;
+        }
+      }catch(e){}
+    }
+    await optimizePostsForSave(function(m){setSavingUI(true,m);});
+    var before=null;
+    try{var b=await sb.from('site_data').select('updated_at').eq('id',1).single();if(b&&b.data)before=b.data.updated_at;}catch(e){}
+    var payload={content:{posts:POSTS,headline:HEADLINE,ticker:TICKER,showrooms:window.SHOWROOMS||[],
+      mobileShowrooms:window.MOBILE_SHOWROOMS||[],socialLinks:window.SOCIAL_LINKS||[]},
+      updated_at:new Date().toISOString()};
+    setSavingUI(true,'Online save হচ্ছে, অপেক্ষা করুন...');
+    var res=await sb.from('site_data').update(payload).eq('id',1);
+    var error=res.error;
+    if(error&&/timeout/i.test(error.message||'')){
+      setSavingUI(true,'আবার চেষ্টা করা হচ্ছে, অপেক্ষা করুন...');
+      payload.updated_at=new Date().toISOString();
+      var r2=await sb.from('site_data').update(payload).eq('id',1);error=r2.error;
+    }
+    if(error){alert('Save হয়নি: '+error.message);return false;}
+    var verified=false;
+    try{var a=await sb.from('site_data').select('updated_at').eq('id',1).single();
+      if(a&&a.data&&a.data.updated_at&&a.data.updated_at!==before)verified=true;}catch(e){}
+    if(before&&!verified){alert('Save নিশ্চিত হয়নি ❌ আবার চেষ্টা করুন');return false;}
+    window._remoteLoaded=true;
+    try{localStorage.setItem('tn24posts',JSON.stringify(POSTS));}catch(e){}
+    return true;
+  }finally{window._saving=false;setSavingUI(false);}
+};
+
+/* ---------- smaller images on save (720px, JPEG 0.52) ---------- */
+window.recompressDataUrl=function(src){
+  return new Promise(function(res){
+    if(!src||typeof src!=='string'||src.indexOf('data:image')!==0)return res(src);
+    if(src.length<35000)return res(src);
+    var done=false;var fin=function(v){if(!done){done=true;res(v);}};
+    setTimeout(function(){fin(src);},5000);
+    var im=new Image();
+    im.onload=function(){try{
+      var scale=Math.min(1,720/Math.max(im.width,im.height));
+      var c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));
+      var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(im,0,0,c.width,c.height);
+      var out=c.toDataURL('image/jpeg',0.52);
+      fin(out.length<src.length?out:src);
+    }catch(e){fin(src);}};
+    im.onerror=function(){fin(src);};
+    im.src=src;
+  });
+};
+
+/* ---------- Admin: post location selector (Bangladesh / Abu Dhabi UAE) ---------- */
+try{
+  var aPrice=document.getElementById('aPrice');
+  if(aPrice&&!document.getElementById('aLocation')){
+    var lab=document.createElement('label');
+    lab.textContent='দাম কোন জায়গার? (Location)';
+    lab.style.display='none';
+    var sel=document.createElement('select');
+    sel.id='aLocation';
+    sel.style.cssText='width:100%;padding:10px;margin:4px 0 12px;border:1.5px solid #d7e0f0;border-radius:10px;display:none';
+    sel.innerHTML='<option value="bd">🇧🇩 বাংলাদেশের দাম</option><option value="uae">🇦🇪 আবুধাবি (UAE)-র দাম</option>';
+    aPrice.after(sel);aPrice.after(lab);
+  }
+}catch(e){}
+var _showCat40=window.showCatFields;
+window.showCatFields=function(cat){
+  if(_showCat40)_showCat40(cat);
+  var on=(cat==='bike'||cat==='mobile');
+  var sel=document.getElementById('aLocation');
+  if(sel){sel.style.display=on?'':'none';var l=sel.previousElementSibling;if(l&&l.tagName==='LABEL')l.style.display=on?'':'none';}
+};
+var _edit40=window.adminEditPost;
+if(_edit40)window.adminEditPost=function(i){
+  _edit40(i);
+  var p=POSTS[i];var sel=document.getElementById('aLocation');
+  if(p&&sel)sel.value=(p.location==='uae')?'uae':'bd';
+  if(window.showCatFields&&p)window.showCatFields(p.cat||'');
+};
+var _add40=window.adminAdd;
+window.adminAdd=async function(){
+  var catEl=document.getElementById('aCat');
+  var cat=catEl?catEl.value:'';
+  var sel=document.getElementById('aLocation');
+  var loc=sel?sel.value:'bd';
+  var editIdx=(typeof window._editIdx==='number')?window._editIdx:-1;
+  var editId=(editIdx>=0&&POSTS[editIdx])?POSTS[editIdx].id:null;
+  var beforeIds={};POSTS.forEach(function(p){if(p.id)beforeIds[p.id]=1;});
+  await _add40();
+  if(cat!=='bike'&&cat!=='mobile')return;
+  var target=null;
+  if(editId)target=POSTS.find(function(p){return p.id===editId;});
+  else target=POSTS.find(function(p){return p.id&&!beforeIds[p.id]&&p.cat===cat;});
+  if(target&&(target.location||'bd')!==loc){
+    target.location=loc;
+    var ok=await saveRemote();
+    if(ok){await loadRemote(true);render();if(typeof adminList==='function')adminList();}
+  }
+};
+
+/* ---------- Admin: mobile showroom section ---------- */
+function renderMobileShowroomAdmin40(){
+  var sel=document.getElementById('msBrand');
+  if(sel&&sel.options.length<2&&typeof MOBILE_BRANDS!=='undefined'){
+    sel.innerHTML='<option value="">— Company বেছে নিন —</option>'+MOBILE_BRANDS.map(function(b){return '<option>'+esc40(b)+'</option>';}).join('');
+  }
+  var el=document.getElementById('mobileShowroomAdminList');if(!el)return;
+  var all=window.MOBILE_SHOWROOMS||[];
+  el.innerHTML=all.length?all.map(function(s,i){
+    return '<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #e3e9f5">'
+      +'<span style="flex:1">📱 <b>'+esc40(s.name||'')+'</b> — '+esc40(s.brand||'')+', '+esc40(s.district||'')
+      +'<br><small>'+esc40(s.address||'')+' '+esc40(s.number||'')+'</small></span>'
+      +'<button onclick="mobileShowroomEdit40('+i+')" style="background:#123a6d;color:#fff;border:0;border-radius:8px;padding:6px 10px">Edit</button>'
+      +'<button onclick="mobileShowroomDel40('+i+')" style="background:#c0392b;color:#fff;border:0;border-radius:8px;padding:6px 10px">মুছুন</button></div>';
+  }).join(''):'<p>এখনো কোনো মোবাইল শোরুম যোগ হয়নি।</p>';
+}
+window.renderMobileShowroomAdmin40=renderMobileShowroomAdmin40;
+window.mobileShowroomEdit40=function(i){
+  var s=(window.MOBILE_SHOWROOMS||[])[i];if(!s)return;
+  var set=function(id,v){var e=document.getElementById(id);if(e)e.value=v||'';};
+  set('msBrand',s.brand);set('msBrandManual','');set('msDistrict',s.district);set('msDistrictManual','');
+  set('msName',s.name);set('msAddress',s.address);set('msNumber',s.number);set('msEditIdx',String(i));
+  var box=document.getElementById('mobileShowroomAdmin');if(box)box.scrollIntoView({behavior:'smooth'});
+};
+window.mobileShowroomSave40=async function(){
+  var gv=function(id){var e=document.getElementById(id);return e?e.value.trim():'';};
+  var brand=gv('msBrandManual')||gv('msBrand');
+  var district=gv('msDistrictManual')||gv('msDistrict');
+  var name=gv('msName'),address=gv('msAddress'),number=gv('msNumber');
+  if(!brand)return alert('Company / Brand বেছে নিন বা লিখুন');
+  if(!district)return alert('জেলা বেছে নিন বা লিখুন');
+  if(!name)return alert('শোরুমের নাম লিখুন');
+  await loadRemote(true);
+  var idx=parseInt(gv('msEditIdx')||'-1',10);
+  var entry={brand:brand,district:district,name:name,address:address,number:number};
+  if(idx>=0&&window.MOBILE_SHOWROOMS[idx])window.MOBILE_SHOWROOMS[idx]=entry;
+  else window.MOBILE_SHOWROOMS.push(entry);
+  var ok=await saveRemote();
+  if(!ok){await loadRemote(true);renderMobileShowroomAdmin40();return alert('মোবাইল শোরুম save হয়নি ❌ আবার চেষ্টা করুন');}
+  ['msBrandManual','msDistrictManual','msName','msAddress','msNumber'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('msEditIdx').value='-1';
+  await loadRemote(true);renderMobileShowroomAdmin40();
+  alert('মোবাইল শোরুম online save হয়েছে ✅');
+};
+window.mobileShowroomDel40=async function(i){
+  var s=(window.MOBILE_SHOWROOMS||[])[i];if(!s)return;
+  if(!confirm('এই মোবাইল শোরুম মুছে ফেলবেন? '+s.name))return;
+  await loadRemote(true);
+  var j=(window.MOBILE_SHOWROOMS||[]).findIndex(function(x){return x.name===s.name&&x.brand===s.brand&&x.district===s.district&&x.number===s.number;});
+  if(j>=0)window.MOBILE_SHOWROOMS.splice(j,1);
+  var ok=await saveRemote();
+  await loadRemote(true);renderMobileShowroomAdmin40();
+  alert(ok?'মোবাইল শোরুম মুছে গেছে ✅':'মুছা save হয়নি ❌ আবার চেষ্টা করুন');
+};
+try{
+  var adminBox=document.getElementById('adminBox');
+  if(adminBox&&!document.getElementById('mobileShowroomAdmin')){
+    var inpStyle='width:100%;padding:10px;margin:4px 0 10px;border:1.5px solid #d7e0f0;border-radius:10px';
+    var wrap=document.createElement('div');
+    wrap.id='mobileShowroomAdmin';
+    wrap.style.cssText='display:none;border:2px solid #d4af37;border-radius:14px;padding:14px;margin:12px 0';
+    wrap.innerHTML='<h3 style="margin-bottom:10px">📱 Mobile Showroom — সব company এক জায়গায়</h3>'
+      +'<label>Company / Brand বেছে নিন</label><select id="msBrand" style="'+inpStyle+'"></select>'
+      +'<label>অথবা Company নাম নিজে লিখুন</label><input id="msBrandManual" style="'+inpStyle+'" placeholder="যেমন: Samsung">'
+      +'<label>জেলা / এলাকা বেছে নিন</label><select id="msDistrict" style="'+inpStyle+'"><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option><option>Sunamganj</option><option>Khulna</option><option>Rajshahi</option><option>Barishal</option><option>Cumilla</option><option>Mymensingh</option></select>'
+      +'<label>অথবা জেলা / এলাকা নিজে লিখুন</label><input id="msDistrictManual" style="'+inpStyle+'" placeholder="যেমন: Narayanganj / Abu Dhabi">'
+      +'<label>শোরুমের নাম</label><input id="msName" style="'+inpStyle+'" placeholder="যেমন: Samsung Smart Plaza">'
+      +'<label>ঠিকানা</label><input id="msAddress" style="'+inpStyle+'" placeholder="House, Road, Area">'
+      +'<label>মোবাইল নাম্বার</label><input id="msNumber" style="'+inpStyle+'" placeholder="01XXXXXXXXX">'
+      +'<input type="hidden" id="msEditIdx" value="-1">'
+      +'<button id="mobileShowroomSaveBtn" onclick="mobileShowroomSave40()" style="width:100%;background:#065f36;color:#f5c542;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:16px">📱 Mobile Showroom Save করুন</button>'
+      +'<div id="mobileShowroomAdminList" style="margin-top:12px"></div>';
+    var listEl=document.getElementById('adminList');
+    if(listEl)adminBox.insertBefore(wrap,listEl);else adminBox.appendChild(wrap);
+    renderMobileShowroomAdmin40();
+  }
+  /* Admin option grid 6th slot beside Showroom: মোবাইল শোরুম (Abdul 1 Jan 17:14) */
+  var catBtns=document.getElementById('catBtns');
+  if(catBtns&&!catBtns.querySelector('[data-cat="mshowroom"]')){
+    var mb=document.createElement('button');
+    mb.type='button';mb.dataset.cat='mshowroom';
+    mb.textContent='📱 মোবাইল শোরুম';
+    mb.style.cssText='padding:14px;border:2px solid #d7e0f0;border-radius:12px;background:#fff;font-size:16px;font-weight:700';
+    mb.onclick=function(){window.pickCat('mshowroom',mb);};
+    catBtns.appendChild(mb);
+    var aCat=document.getElementById('aCat');
+    if(aCat&&!aCat.querySelector('option[value="mshowroom"]')){
+      var op=document.createElement('option');op.value='mshowroom';op.textContent='📱 মোবাইল শোরুম';aCat.appendChild(op);
+    }
+    var _pick40=window.pickCat;
+    window.pickCat=function(v,b){
+      if(_pick40)_pick40(v,b);
+      var ms=document.getElementById('mobileShowroomAdmin');
+      if(ms)ms.style.display=v==='mshowroom'?'block':'none';
+      var ab=document.getElementById('adminAddBtn');
+      if(ab)ab.style.display=(v==='mshowroom'||v==='showroom')?'none':'';
+      if(v==='mshowroom')renderMobileShowroomAdmin40();
+    };
+    var _addGuard40=window.adminAdd;
+    if(_addGuard40)window.adminAdd=function(){
+      var c=document.getElementById('aCat');
+      if(c&&c.value==='mshowroom')return alert('মোবাইল শোরুমের জন্য নিচের 📱 Mobile Showroom Save করুন button চাপ দিন');
+      return _addGuard40();
+    };
+  }
+}catch(e){}
+
+/* ---------- backup includes mobile showrooms ---------- */
+window.adminBackup28=function(){
+  var data={site:'AminTechNews',exportedAt:new Date().toISOString(),
+    posts:(typeof POSTS!=='undefined'?POSTS:[]),
+    showrooms:window.SHOWROOMS||[],
+    mobileShowrooms:window.MOBILE_SHOWROOMS||[],
+    headline:(typeof HEADLINE!=='undefined'?HEADLINE:''),
+    ticker:(typeof TICKER!=='undefined'?TICKER:''),
+    socialLinks:window.SOCIAL_LINKS||[]};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='amintechnews-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+};
+
+
+/* ---------- v4.2: showroom finder LAST on home (Abdul 1 Jan 17:03: 1 Bike, 2 Mobile, 3 News, 4 App Download, 5 Showroom) ---------- */
+try{
+  var anchor41=document.getElementById('brandAZ')||document.getElementById('content');
+  if(anchor41&&!document.getElementById('showTop41')){
+    var brands41=[['bajaj','🏍️ Bajaj',317],['honda','🏍️ Honda',101],['yamaha','🏍️ Yamaha',79],['suzuki','🏍️ Suzuki',104],['tvs','🏍️ TVS',74],['hero','🏍️ Hero',20],['royal-enfield','🏍️ Royal Enfield',12],['aprilia','🏍️ Aprilia',57]];
+    var sec41=document.createElement('section');
+    sec41.className='showTop41';sec41.id='showTop41';
+    sec41.innerHTML='<h2>🏬 মোটরসাইকেল শোরুম খুঁজুন</h2>'
+      +'<p class="sub">সারা বাংলাদেশের <b id="showCount41">৭৬৪টা শোরুম</b> — company বেছে নিলেই ঠিকানা, জেলা আর মোবাইল নাম্বার পাবেন।</p>'
+      +'<div class="showGrid41">'+brands41.map(function(b){
+          return '<a href="https://amintechnews.com/'+b[0]+'-showroom-in-bangladesh.html" data-brand41="'+b[1].replace('🏍️ ','')+'">'+b[1]+'<small>'+b[2]+'টা শোরুম</small></a>';
+        }).join('')+'</div>'
+      +'<button type="button" class="showMob41" onclick="mobileShowroomPage()">📱 মোবাইলফোন শোরুম জেলা ›</button>'
+      +'<div class="stats41"><div><b id="statShow41">৭৬৪</b><span>মোটরসাইকেল শোরুম</span></div>'
+      +'<div><b>৮</b><span>Company</span></div><div><b>প্রতিদিন</b><span>নতুন post</span></div></div>';
+    anchor41.after(sec41); /* after Brand A-Z; All APK wrap is inserted right after Brand A-Z on each render, so order = Bike, Mobile, News, App Download, Showroom */
+    /* live counts when data arrives */
+    var upd41=function(){
+      var all=window.SHOWROOMS||[];if(!all.length)return;
+      var bn=function(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});};
+      var c=document.getElementById('showCount41');if(c)c.textContent=bn(all.length)+'টা শোরুম';
+      var st=document.getElementById('statShow41');if(st)st.textContent=bn(all.length);
+      document.querySelectorAll('[data-brand41]').forEach(function(a){
+        var n=all.filter(function(x){return (x.brand||'').toLowerCase()===a.dataset.brand41.toLowerCase();}).length;
+        var sm=a.querySelector('small');if(sm&&n)sm.textContent=bn(n)+'টা শোরুম';
+      });
+    };
+    var iv41=setInterval(function(){if((window.SHOWROOMS||[]).length){upd41();clearInterval(iv41);}},1200);
+    setTimeout(function(){clearInterval(iv41);},30000);
+    /* only on home view */
+    var _r41=window.render;
+    window.render=function(){_r41();var el=document.getElementById('showTop41');if(el)el.style.display=(typeof cur!=='undefined'&&cur==='all')?'':'none';};
+  }
+}catch(e){}
+
+render();
+})();
+</script>
+
 </body>
 </html>

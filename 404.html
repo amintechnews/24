@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page পাওয়া যায়নি — AminTechNews</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'Hind Siliguri',sans-serif;background:linear-gradient(160deg,#04301e,#065f36);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+.box{max-width:480px;background:rgba(255,255,255,.10);border:2px solid #d4af37;border-radius:20px;padding:36px 24px}
+h1{font-size:26px;margin:12px 0}
+p{color:#f5eeda;margin-bottom:20px;line-height:1.6}
+a.btn{display:block;background:#d4af37;color:#04301e;font-weight:900;font-size:18px;text-decoration:none;padding:16px;border-radius:14px}
+small{display:block;margin-top:16px;color:#cfe8d8}
+</style>
+</head>
+<body>
+<div class="box">
+<div style="font-size:52px">🏍️📱</div>
+<h1>এই page-টা পাওয়া যায়নি</h1>
+<p>দুঃখিত বন্ধু, এই link-এ কিছু নাই।<br>নিচের button চাপ দিলে AminTechNews-এর home page-এ যাবেন — মোবাইল, বাইক আর খবর সব সেখানে।</p>
+<a class="btn" href="https://amintechnews.com/">🏠 Home page-এ যান</a>
+<small><span id="sec">10</span> সেকেন্ডে নিজে নিজে home page খুলবে...</small>
+</div>
+<script>
+var n=10;var el=document.getElementById('sec');
+setInterval(function(){n--;if(el)el.textContent=n;if(n<=0)location.href='https://amintechnews.com/';},1000);
+</script>
+</body>
+</html>
